@@ -107,7 +107,7 @@ El código verifica que cada cita aparece literalmente en un fragmento recuperad
 | SQL: peticiones maliciosas rechazadas | 5 | 100% | pendiente |
 | Facturas: campos correctos | 400 | 95% | pendiente |
 | Facturas: 100% correctas | 40 | 90% | pendiente |
-| RAG: página correcta entre los 5 fragmentos (Hit@5) | 25 | 90% | pendiente |
+| RAG: página correcta entre los 5 fragmentos (Hit@5) | 25 | 90% | 100% (no depende del modelo) |
 | RAG: cita y dato correctos | 25 | 85% | pendiente |
 | RAG: reconoce que no lo encuentra | 5 | 80% | pendiente |
 
