@@ -1,0 +1,1682 @@
+{
+  "factura_001.pdf": {
+    "proveedor_nombre": "Cruz Zamora Antón S.A.U",
+    "proveedor_nif": "A23792658",
+    "numero_factura": "2026/7557",
+    "fecha_emision": "2026-04-20",
+    "fecha_vencimiento": "2026-06-19",
+    "lineas": [
+      {
+        "descripcion": "Escalera de aluminio",
+        "cantidad": 14,
+        "precio_unitario": 53.34,
+        "importe": 746.76
+      },
+      {
+        "descripcion": "Candado de latón 50 mm",
+        "cantidad": 23,
+        "precio_unitario": 10.05,
+        "importe": 231.15
+      },
+      {
+        "descripcion": "Caja de tornillos 5x60",
+        "cantidad": 29,
+        "precio_unitario": 12.55,
+        "importe": 363.95
+      },
+      {
+        "descripcion": "Disco de corte 125 mm",
+        "cantidad": 34,
+        "precio_unitario": 3.69,
+        "importe": 125.46
+      },
+      {
+        "descripcion": "Rollo de cable 2,5 mm",
+        "cantidad": 9,
+        "precio_unitario": 29.9,
+        "importe": 269.1
+      }
+    ],
+    "desglose_iva": [
+      {
+        "tipo": 21,
+        "base": 1736.42,
+        "cuota": 364.65
+      }
+    ],
+    "base_imponible": 1736.42,
+    "cuota_iva": 364.65,
+    "total": 2101.07
+  },
+  "factura_002.pdf": {
+    "proveedor_nombre": "Talleres Castellana S.A.",
+    "proveedor_nif": "A41958059",
+    "numero_factura": "FV-2026-6684",
+    "fecha_emision": "2026-02-25",
+    "fecha_vencimiento": "2026-04-26",
+    "lineas": [
+      {
+        "descripcion": "Rollo de cable 2,5 mm",
+        "cantidad": 10,
+        "precio_unitario": 53.0,
+        "importe": 530.0
+      },
+      {
+        "descripcion": "Pintura plástica 15 L",
+        "cantidad": 34,
+        "precio_unitario": 67.1,
+        "importe": 2281.4
+      }
+    ],
+    "desglose_iva": [
+      {
+        "tipo": 21,
+        "base": 2811.4,
+        "cuota": 590.39
+      }
+    ],
+    "base_imponible": 2811.4,
+    "cuota_iva": 590.39,
+    "total": 3401.79
+  },
+  "factura_003.pdf": {
+    "proveedor_nombre": "Inversiones Manuel S.Coop.",
+    "proveedor_nif": "B67084400",
+    "numero_factura": "008070",
+    "fecha_emision": "2026-04-24",
+    "fecha_vencimiento": null,
+    "lineas": [
+      {
+        "descripcion": "Bisagra inoxidable",
+        "cantidad": 11,
+        "precio_unitario": 4.6,
+        "importe": 50.6
+      },
+      {
+        "descripcion": "Taladro percutor 750 W",
+        "cantidad": 19,
+        "precio_unitario": 92.33,
+        "importe": 1754.27
+      },
+      {
+        "descripcion": "Rollo de cable 2,5 mm",
+        "cantidad": 11,
+        "precio_unitario": 56.6,
+        "importe": 622.6
+      }
+    ],
+    "desglose_iva": [
+      {
+        "tipo": 21,
+        "base": 2427.47,
+        "cuota": 509.77
+      }
+    ],
+    "base_imponible": 2427.47,
+    "cuota_iva": 509.77,
+    "total": 2937.24
+  },
+  "factura_004.pdf": {
+    "proveedor_nombre": "Familia Solera S.Coop.",
+    "proveedor_nif": "B37699048",
+    "numero_factura": "A5445/26",
+    "fecha_emision": "2026-11-29",
+    "fecha_vencimiento": "2026-12-29",
+    "lineas": [
+      {
+        "descripcion": "Escalera de aluminio",
+        "cantidad": 30,
+        "precio_unitario": 84.74,
+        "importe": 2542.2
+      },
+      {
+        "descripcion": "Disco de corte 125 mm",
+        "cantidad": 8,
+        "precio_unitario": 1.57,
+        "importe": 12.56
+      },
+      {
+        "descripcion": "Bisagra inoxidable",
+        "cantidad": 16,
+        "precio_unitario": 4.31,
+        "importe": 68.96
+      },
+      {
+        "descripcion": "Garrafa de agua para oficina",
+        "cantidad": 7,
+        "precio_unitario": 5.89,
+        "importe": 41.23
+      }
+    ],
+    "desglose_iva": [
+      {
+        "tipo": 10,
+        "base": 41.23,
+        "cuota": 4.12
+      },
+      {
+        "tipo": 21,
+        "base": 2623.72,
+        "cuota": 550.98
+      }
+    ],
+    "base_imponible": 2664.95,
+    "cuota_iva": 555.1,
+    "total": 3220.05
+  },
+  "factura_005.pdf": {
+    "proveedor_nombre": "Lucas Huerta Becerra S.L.N.E",
+    "proveedor_nif": "A54628128",
+    "numero_factura": "2026/3117",
+    "fecha_emision": "2026-08-07",
+    "fecha_vencimiento": "2026-09-06",
+    "lineas": [
+      {
+        "descripcion": "Caja de tornillos 5x60",
+        "cantidad": 39,
+        "precio_unitario": 9.08,
+        "importe": 354.12
+      },
+      {
+        "descripcion": "Taladro percutor 750 W",
+        "cantidad": 29,
+        "precio_unitario": 67.55,
+        "importe": 1958.95
+      }
+    ],
+    "desglose_iva": [
+      {
+        "tipo": 21,
+        "base": 2313.07,
+        "cuota": 485.74
+      }
+    ],
+    "base_imponible": 2313.07,
+    "cuota_iva": 485.74,
+    "total": 2798.81
+  },
+  "factura_006.pdf": {
+    "proveedor_nombre": "Aurelia Hernandez Girón S.Com.",
+    "proveedor_nif": "A31244650",
+    "numero_factura": "FV-2026-4092",
+    "fecha_emision": "2026-03-31",
+    "fecha_vencimiento": "2026-04-30",
+    "lineas": [
+      {
+        "descripcion": "Silicona neutra",
+        "cantidad": 11,
+        "precio_unitario": 4.53,
+        "importe": 49.83
+      },
+      {
+        "descripcion": "Disco de corte 125 mm",
+        "cantidad": 17,
+        "precio_unitario": 3.01,
+        "importe": 51.17
+      },
+      {
+        "descripcion": "Taladro percutor 750 W",
+        "cantidad": 12,
+        "precio_unitario": 116.66,
+        "importe": 1399.92
+      }
+    ],
+    "desglose_iva": [
+      {
+        "tipo": 21,
+        "base": 1500.92,
+        "cuota": 315.19
+      }
+    ],
+    "base_imponible": 1500.92,
+    "cuota_iva": 315.19,
+    "total": 1816.11
+  },
+  "factura_007.pdf": {
+    "proveedor_nombre": "Comercial Ibéricos S.A.",
+    "proveedor_nif": "A40992240",
+    "numero_factura": "002596",
+    "fecha_emision": "2026-01-28",
+    "fecha_vencimiento": null,
+    "lineas": [
+      {
+        "descripcion": "Disco de corte 125 mm",
+        "cantidad": 31,
+        "precio_unitario": 1.93,
+        "importe": 59.83
+      },
+      {
+        "descripcion": "Cinta métrica 5 m",
+        "cantidad": 33,
+        "precio_unitario": 5.99,
+        "importe": 197.67
+      },
+      {
+        "descripcion": "Guantes de nitrilo (caja)",
+        "cantidad": 26,
+        "precio_unitario": 12.63,
+        "importe": 328.38
+      }
+    ],
+    "desglose_iva": [
+      {
+        "tipo": 21,
+        "base": 585.88,
+        "cuota": 123.03
+      }
+    ],
+    "base_imponible": 585.88,
+    "cuota_iva": 123.03,
+    "total": 708.91
+  },
+  "factura_008.pdf": {
+    "proveedor_nombre": "Arnaiz y Cruz S.L.",
+    "proveedor_nif": "A68280999",
+    "numero_factura": "A8864/26",
+    "fecha_emision": "2026-11-30",
+    "fecha_vencimiento": "2026-12-30",
+    "lineas": [
+      {
+        "descripcion": "Rollo de cable 2,5 mm",
+        "cantidad": 34,
+        "precio_unitario": 51.1,
+        "importe": 1737.4
+      },
+      {
+        "descripcion": "Pintura plástica 15 L",
+        "cantidad": 35,
+        "precio_unitario": 65.9,
+        "importe": 2306.5
+      },
+      {
+        "descripcion": "Transporte de personal (taxi)",
+        "cantidad": 40,
+        "precio_unitario": 26.55,
+        "importe": 1062.0
+      },
+      {
+        "descripcion": "Semillas de césped 5 kg",
+        "cantidad": 38,
+        "precio_unitario": 19.6,
+        "importe": 744.8
+      }
+    ],
+    "desglose_iva": [
+      {
+        "tipo": 10,
+        "base": 1806.8,
+        "cuota": 180.68
+      },
+      {
+        "tipo": 21,
+        "base": 4043.9,
+        "cuota": 849.22
+      }
+    ],
+    "base_imponible": 5850.7,
+    "cuota_iva": 1029.9,
+    "total": 6880.6
+  },
+  "factura_009.pdf": {
+    "proveedor_nombre": "Tecnologías Jaume & Asociados S.Coop.",
+    "proveedor_nif": "A03959723",
+    "numero_factura": "2026/9334",
+    "fecha_emision": "2026-11-03",
+    "fecha_vencimiento": "2027-01-02",
+    "lineas": [
+      {
+        "descripcion": "Rollo de cable 2,5 mm",
+        "cantidad": 36,
+        "precio_unitario": 57.68,
+        "importe": 2076.48
+      },
+      {
+        "descripcion": "Broca de widia 8 mm",
+        "cantidad": 2,
+        "precio_unitario": 4.14,
+        "importe": 8.28
+      },
+      {
+        "descripcion": "Caja de tornillos 5x60",
+        "cantidad": 17,
+        "precio_unitario": 13.72,
+        "importe": 233.24
+      },
+      {
+        "descripcion": "Candado de latón 50 mm",
+        "cantidad": 11,
+        "precio_unitario": 15.47,
+        "importe": 170.17
+      }
+    ],
+    "desglose_iva": [
+      {
+        "tipo": 21,
+        "base": 2488.17,
+        "cuota": 522.52
+      }
+    ],
+    "base_imponible": 2488.17,
+    "cuota_iva": 522.52,
+    "total": 3010.69
+  },
+  "factura_010.pdf": {
+    "proveedor_nombre": "Hermanos Carro S.A.",
+    "proveedor_nif": "B94626819",
+    "numero_factura": "FV-2026-7866",
+    "fecha_emision": "2026-08-23",
+    "fecha_vencimiento": "2026-09-22",
+    "lineas": [
+      {
+        "descripcion": "Pintura plástica 15 L",
+        "cantidad": 31,
+        "precio_unitario": 31.47,
+        "importe": 975.57
+      },
+      {
+        "descripcion": "Escalera de aluminio",
+        "cantidad": 12,
+        "precio_unitario": 64.13,
+        "importe": 769.56
+      },
+      {
+        "descripcion": "Cinta métrica 5 m",
+        "cantidad": 31,
+        "precio_unitario": 4.76,
+        "importe": 147.56
+      }
+    ],
+    "desglose_iva": [
+      {
+        "tipo": 21,
+        "base": 1892.69,
+        "cuota": 397.46
+      }
+    ],
+    "base_imponible": 1892.69,
+    "cuota_iva": 397.46,
+    "total": 2290.15
+  },
+  "factura_011.pdf": {
+    "proveedor_nombre": "Instalaciones Andres S.Coop.",
+    "proveedor_nif": "A95715298",
+    "numero_factura": "000075",
+    "fecha_emision": "2026-01-11",
+    "fecha_vencimiento": null,
+    "lineas": [
+      {
+        "descripcion": "Escalera de aluminio",
+        "cantidad": 31,
+        "precio_unitario": 46.54,
+        "importe": 1442.74
+      },
+      {
+        "descripcion": "Cinta métrica 5 m",
+        "cantidad": 28,
+        "precio_unitario": 10.63,
+        "importe": 297.64
+      },
+      {
+        "descripcion": "Pintura plástica 15 L",
+        "cantidad": 10,
+        "precio_unitario": 69.03,
+        "importe": 690.3
+      },
+      {
+        "descripcion": "Candado de latón 50 mm",
+        "cantidad": 28,
+        "precio_unitario": 7.58,
+        "importe": 212.24
+      },
+      {
+        "descripcion": "Silicona neutra",
+        "cantidad": 14,
+        "precio_unitario": 7.69,
+        "importe": 107.66
+      }
+    ],
+    "desglose_iva": [
+      {
+        "tipo": 21,
+        "base": 2750.58,
+        "cuota": 577.62
+      }
+    ],
+    "base_imponible": 2750.58,
+    "cuota_iva": 577.62,
+    "total": 3328.2
+  },
+  "factura_012.pdf": {
+    "proveedor_nombre": "Amado Folch Rosales S.L.L.",
+    "proveedor_nif": "B02288439",
+    "numero_factura": "A4833/26",
+    "fecha_emision": "2026-02-09",
+    "fecha_vencimiento": "2026-04-10",
+    "lineas": [
+      {
+        "descripcion": "Broca de widia 8 mm",
+        "cantidad": 14,
+        "precio_unitario": 8.58,
+        "importe": 120.12
+      },
+      {
+        "descripcion": "Disco de corte 125 mm",
+        "cantidad": 8,
+        "precio_unitario": 3.26,
+        "importe": 26.08
+      },
+      {
+        "descripcion": "Candado de latón 50 mm",
+        "cantidad": 11,
+        "precio_unitario": 13.82,
+        "importe": 152.02
+      },
+      {
+        "descripcion": "Pintura plástica 15 L",
+        "cantidad": 37,
+        "precio_unitario": 34.99,
+        "importe": 1294.63
+      },
+      {
+        "descripcion": "Sustrato universal 50 L",
+        "cantidad": 5,
+        "precio_unitario": 6.33,
+        "importe": 31.65
+      },
+      {
+        "descripcion": "Garrafa de agua para oficina",
+        "cantidad": 32,
+        "precio_unitario": 4.37,
+        "importe": 139.84
+      }
+    ],
+    "desglose_iva": [
+      {
+        "tipo": 10,
+        "base": 171.49,
+        "cuota": 17.15
+      },
+      {
+        "tipo": 21,
+        "base": 1592.85,
+        "cuota": 334.5
+      }
+    ],
+    "base_imponible": 1764.34,
+    "cuota_iva": 351.65,
+    "total": 2115.99
+  },
+  "factura_013.pdf": {
+    "proveedor_nombre": "Manufacturas del Noroeste S.Coop.",
+    "proveedor_nif": "B68787522",
+    "numero_factura": "2026/7594",
+    "fecha_emision": "2026-05-09",
+    "fecha_vencimiento": "2026-06-08",
+    "lineas": [
+      {
+        "descripcion": "Candado de latón 50 mm",
+        "cantidad": 37,
+        "precio_unitario": 16.74,
+        "importe": 619.38
+      },
+      {
+        "descripcion": "Taladro percutor 750 W",
+        "cantidad": 25,
+        "precio_unitario": 71.06,
+        "importe": 1776.5
+      },
+      {
+        "descripcion": "Cinta métrica 5 m",
+        "cantidad": 39,
+        "precio_unitario": 10.89,
+        "importe": 424.71
+      },
+      {
+        "descripcion": "Disco de corte 125 mm",
+        "cantidad": 40,
+        "precio_unitario": 2.32,
+        "importe": 92.8
+      }
+    ],
+    "desglose_iva": [
+      {
+        "tipo": 21,
+        "base": 2913.39,
+        "cuota": 611.81
+      }
+    ],
+    "base_imponible": 2913.39,
+    "cuota_iva": 611.81,
+    "total": 3525.2
+  },
+  "factura_014.pdf": {
+    "proveedor_nombre": "Torrents y Bru S.A.",
+    "proveedor_nif": "A10705838",
+    "numero_factura": "FV-2026-818",
+    "fecha_emision": "2026-10-25",
+    "fecha_vencimiento": "2026-11-24",
+    "lineas": [
+      {
+        "descripcion": "Guantes de nitrilo (caja)",
+        "cantidad": 16,
+        "precio_unitario": 9.31,
+        "importe": 148.96
+      },
+      {
+        "descripcion": "Silicona neutra",
+        "cantidad": 39,
+        "precio_unitario": 4.5,
+        "importe": 175.5
+      },
+      {
+        "descripcion": "Escalera de aluminio",
+        "cantidad": 30,
+        "precio_unitario": 94.23,
+        "importe": 2826.9
+      },
+      {
+        "descripcion": "Bisagra inoxidable",
+        "cantidad": 27,
+        "precio_unitario": 6.02,
+        "importe": 162.54
+      }
+    ],
+    "desglose_iva": [
+      {
+        "tipo": 21,
+        "base": 3313.9,
+        "cuota": 695.92
+      }
+    ],
+    "base_imponible": 3313.9,
+    "cuota_iva": 695.92,
+    "total": 4009.82
+  },
+  "factura_015.pdf": {
+    "proveedor_nombre": "Restauración ES S.Coop.",
+    "proveedor_nif": "A62548623",
+    "numero_factura": "007874",
+    "fecha_emision": "2026-04-07",
+    "fecha_vencimiento": null,
+    "lineas": [
+      {
+        "descripcion": "Broca de widia 8 mm",
+        "cantidad": 32,
+        "precio_unitario": 4.12,
+        "importe": 131.84
+      },
+      {
+        "descripcion": "Disco de corte 125 mm",
+        "cantidad": 16,
+        "precio_unitario": 2.69,
+        "importe": 43.04
+      }
+    ],
+    "desglose_iva": [
+      {
+        "tipo": 21,
+        "base": 174.88,
+        "cuota": 36.72
+      }
+    ],
+    "base_imponible": 174.88,
+    "cuota_iva": 36.72,
+    "total": 211.6
+  },
+  "factura_016.pdf": {
+    "proveedor_nombre": "Transportes Sanz y asociados S.Com.",
+    "proveedor_nif": "A17771338",
+    "numero_factura": "A6133/26",
+    "fecha_emision": "2026-11-28",
+    "fecha_vencimiento": "2027-01-27",
+    "lineas": [
+      {
+        "descripcion": "Broca de widia 8 mm",
+        "cantidad": 27,
+        "precio_unitario": 6.78,
+        "importe": 183.06
+      },
+      {
+        "descripcion": "Caja de tornillos 5x60",
+        "cantidad": 13,
+        "precio_unitario": 8.64,
+        "importe": 112.32
+      },
+      {
+        "descripcion": "Taladro percutor 750 W",
+        "cantidad": 37,
+        "precio_unitario": 112.99,
+        "importe": 4180.63
+      },
+      {
+        "descripcion": "Bisagra inoxidable",
+        "cantidad": 25,
+        "precio_unitario": 2.66,
+        "importe": 66.5
+      },
+      {
+        "descripcion": "Sustrato universal 50 L",
+        "cantidad": 28,
+        "precio_unitario": 5.51,
+        "importe": 154.28
+      },
+      {
+        "descripcion": "Semillas de césped 5 kg",
+        "cantidad": 18,
+        "precio_unitario": 12.49,
+        "importe": 224.82
+      }
+    ],
+    "desglose_iva": [
+      {
+        "tipo": 10,
+        "base": 379.1,
+        "cuota": 37.91
+      },
+      {
+        "tipo": 21,
+        "base": 4542.51,
+        "cuota": 953.93
+      }
+    ],
+    "base_imponible": 4921.61,
+    "cuota_iva": 991.84,
+    "total": 5913.45
+  },
+  "factura_017.pdf": {
+    "proveedor_nombre": "Servicios Iberia S.L.",
+    "proveedor_nif": "A81768038",
+    "numero_factura": "2026/7202",
+    "fecha_emision": "2026-05-19",
+    "fecha_vencimiento": "2026-06-18",
+    "lineas": [
+      {
+        "descripcion": "Broca de widia 8 mm",
+        "cantidad": 30,
+        "precio_unitario": 5.38,
+        "importe": 161.4
+      },
+      {
+        "descripcion": "Candado de latón 50 mm",
+        "cantidad": 14,
+        "precio_unitario": 16.41,
+        "importe": 229.74
+      },
+      {
+        "descripcion": "Guantes de nitrilo (caja)",
+        "cantidad": 16,
+        "precio_unitario": 12.73,
+        "importe": 203.68
+      },
+      {
+        "descripcion": "Silicona neutra",
+        "cantidad": 13,
+        "precio_unitario": 4.72,
+        "importe": 61.36
+      },
+      {
+        "descripcion": "Pintura plástica 15 L",
+        "cantidad": 30,
+        "precio_unitario": 37.42,
+        "importe": 1122.6
+      }
+    ],
+    "desglose_iva": [
+      {
+        "tipo": 21,
+        "base": 1778.78,
+        "cuota": 373.54
+      }
+    ],
+    "base_imponible": 1778.78,
+    "cuota_iva": 373.54,
+    "total": 2152.32
+  },
+  "factura_018.pdf": {
+    "proveedor_nombre": "Sosa y asociados S.L.",
+    "proveedor_nif": "A07206212",
+    "numero_factura": "FV-2026-474",
+    "fecha_emision": "2026-06-14",
+    "fecha_vencimiento": "2026-07-14",
+    "lineas": [
+      {
+        "descripcion": "Candado de latón 50 mm",
+        "cantidad": 33,
+        "precio_unitario": 10.27,
+        "importe": 338.91
+      },
+      {
+        "descripcion": "Bisagra inoxidable",
+        "cantidad": 26,
+        "precio_unitario": 6.98,
+        "importe": 181.48
+      },
+      {
+        "descripcion": "Cinta métrica 5 m",
+        "cantidad": 11,
+        "precio_unitario": 9.38,
+        "importe": 103.18
+      }
+    ],
+    "desglose_iva": [
+      {
+        "tipo": 21,
+        "base": 623.57,
+        "cuota": 130.95
+      }
+    ],
+    "base_imponible": 623.57,
+    "cuota_iva": 130.95,
+    "total": 754.52
+  },
+  "factura_019.pdf": {
+    "proveedor_nombre": "Hermanos Gil S.A.",
+    "proveedor_nif": "B57217838",
+    "numero_factura": "005914",
+    "fecha_emision": "2026-11-04",
+    "fecha_vencimiento": null,
+    "lineas": [
+      {
+        "descripcion": "Guantes de nitrilo (caja)",
+        "cantidad": 37,
+        "precio_unitario": 7.91,
+        "importe": 292.67
+      },
+      {
+        "descripcion": "Cinta métrica 5 m",
+        "cantidad": 26,
+        "precio_unitario": 6.58,
+        "importe": 171.08
+      },
+      {
+        "descripcion": "Taladro percutor 750 W",
+        "cantidad": 6,
+        "precio_unitario": 60.86,
+        "importe": 365.16
+      }
+    ],
+    "desglose_iva": [
+      {
+        "tipo": 21,
+        "base": 828.91,
+        "cuota": 174.07
+      }
+    ],
+    "base_imponible": 828.91,
+    "cuota_iva": 174.07,
+    "total": 1002.98
+  },
+  "factura_020.pdf": {
+    "proveedor_nombre": "Tecnologías Ibéricos S.L.N.E",
+    "proveedor_nif": "A57676371",
+    "numero_factura": "A3084/26",
+    "fecha_emision": "2026-10-18",
+    "fecha_vencimiento": "2026-12-17",
+    "lineas": [
+      {
+        "descripcion": "Escalera de aluminio",
+        "cantidad": 4,
+        "precio_unitario": 100.65,
+        "importe": 402.6
+      },
+      {
+        "descripcion": "Broca de widia 8 mm",
+        "cantidad": 36,
+        "precio_unitario": 6.54,
+        "importe": 235.44
+      },
+      {
+        "descripcion": "Guantes de nitrilo (caja)",
+        "cantidad": 2,
+        "precio_unitario": 6.94,
+        "importe": 13.88
+      },
+      {
+        "descripcion": "Pintura plástica 15 L",
+        "cantidad": 16,
+        "precio_unitario": 40.25,
+        "importe": 644.0
+      },
+      {
+        "descripcion": "Transporte de personal (taxi)",
+        "cantidad": 15,
+        "precio_unitario": 37.84,
+        "importe": 567.6
+      }
+    ],
+    "desglose_iva": [
+      {
+        "tipo": 10,
+        "base": 567.6,
+        "cuota": 56.76
+      },
+      {
+        "tipo": 21,
+        "base": 1295.92,
+        "cuota": 272.14
+      }
+    ],
+    "base_imponible": 1863.52,
+    "cuota_iva": 328.9,
+    "total": 2192.42
+  },
+  "factura_021.pdf": {
+    "proveedor_nombre": "Vallejo y Martinez S.Coop.",
+    "proveedor_nif": "B32284499",
+    "numero_factura": "2026/9219",
+    "fecha_emision": "2026-10-10",
+    "fecha_vencimiento": "2026-11-09",
+    "lineas": [
+      {
+        "descripcion": "Candado de latón 50 mm",
+        "cantidad": 10,
+        "precio_unitario": 9.76,
+        "importe": 97.6
+      },
+      {
+        "descripcion": "Pintura plástica 15 L",
+        "cantidad": 12,
+        "precio_unitario": 42.61,
+        "importe": 511.32
+      },
+      {
+        "descripcion": "Caja de tornillos 5x60",
+        "cantidad": 35,
+        "precio_unitario": 9.98,
+        "importe": 349.3
+      },
+      {
+        "descripcion": "Taladro percutor 750 W",
+        "cantidad": 13,
+        "precio_unitario": 85.63,
+        "importe": 1113.19
+      },
+      {
+        "descripcion": "Silicona neutra",
+        "cantidad": 36,
+        "precio_unitario": 7.36,
+        "importe": 264.96
+      }
+    ],
+    "desglose_iva": [
+      {
+        "tipo": 21,
+        "base": 2336.37,
+        "cuota": 490.64
+      }
+    ],
+    "base_imponible": 2336.37,
+    "cuota_iva": 490.64,
+    "total": 2827.01
+  },
+  "factura_022.pdf": {
+    "proveedor_nombre": "Cuéllar y Llamas S.A.",
+    "proveedor_nif": "B34580969",
+    "numero_factura": "FV-2026-851",
+    "fecha_emision": "2026-12-07",
+    "fecha_vencimiento": "2027-01-06",
+    "lineas": [
+      {
+        "descripcion": "Rollo de cable 2,5 mm",
+        "cantidad": 37,
+        "precio_unitario": 30.62,
+        "importe": 1132.94
+      },
+      {
+        "descripcion": "Bisagra inoxidable",
+        "cantidad": 6,
+        "precio_unitario": 3.13,
+        "importe": 18.78
+      },
+      {
+        "descripcion": "Silicona neutra",
+        "cantidad": 35,
+        "precio_unitario": 7.45,
+        "importe": 260.75
+      }
+    ],
+    "desglose_iva": [
+      {
+        "tipo": 21,
+        "base": 1412.47,
+        "cuota": 296.62
+      }
+    ],
+    "base_imponible": 1412.47,
+    "cuota_iva": 296.62,
+    "total": 1709.09
+  },
+  "factura_023.pdf": {
+    "proveedor_nombre": "Herrera y asociados S.A.",
+    "proveedor_nif": "B65408593",
+    "numero_factura": "004652",
+    "fecha_emision": "2026-04-27",
+    "fecha_vencimiento": null,
+    "lineas": [
+      {
+        "descripcion": "Escalera de aluminio",
+        "cantidad": 40,
+        "precio_unitario": 96.44,
+        "importe": 3857.6
+      },
+      {
+        "descripcion": "Silicona neutra",
+        "cantidad": 36,
+        "precio_unitario": 5.34,
+        "importe": 192.24
+      }
+    ],
+    "desglose_iva": [
+      {
+        "tipo": 21,
+        "base": 4049.84,
+        "cuota": 850.47
+      }
+    ],
+    "base_imponible": 4049.84,
+    "cuota_iva": 850.47,
+    "total": 4900.31
+  },
+  "factura_024.pdf": {
+    "proveedor_nombre": "Victoriano Peiró Alfonso S.L.",
+    "proveedor_nif": "A93521334",
+    "numero_factura": "A9235/26",
+    "fecha_emision": "2026-10-24",
+    "fecha_vencimiento": "2026-11-23",
+    "lineas": [
+      {
+        "descripcion": "Silicona neutra",
+        "cantidad": 37,
+        "precio_unitario": 3.47,
+        "importe": 128.39
+      },
+      {
+        "descripcion": "Broca de widia 8 mm",
+        "cantidad": 30,
+        "precio_unitario": 4.98,
+        "importe": 149.4
+      },
+      {
+        "descripcion": "Transporte de personal (taxi)",
+        "cantidad": 7,
+        "precio_unitario": 15.55,
+        "importe": 108.85
+      }
+    ],
+    "desglose_iva": [
+      {
+        "tipo": 10,
+        "base": 108.85,
+        "cuota": 10.89
+      },
+      {
+        "tipo": 21,
+        "base": 277.79,
+        "cuota": 58.34
+      }
+    ],
+    "base_imponible": 386.64,
+    "cuota_iva": 69.23,
+    "total": 455.87
+  },
+  "factura_025.pdf": {
+    "proveedor_nombre": "Carmina Sevillano Hierro S.A.T.",
+    "proveedor_nif": "B22001002",
+    "numero_factura": "2026/5764",
+    "fecha_emision": "2026-08-15",
+    "fecha_vencimiento": "2026-10-14",
+    "lineas": [
+      {
+        "descripcion": "Silicona neutra",
+        "cantidad": 26,
+        "precio_unitario": 3.13,
+        "importe": 81.38
+      },
+      {
+        "descripcion": "Guantes de nitrilo (caja)",
+        "cantidad": 28,
+        "precio_unitario": 10.48,
+        "importe": 293.44
+      }
+    ],
+    "desglose_iva": [
+      {
+        "tipo": 21,
+        "base": 374.82,
+        "cuota": 78.71
+      }
+    ],
+    "base_imponible": 374.82,
+    "cuota_iva": 78.71,
+    "total": 453.53
+  },
+  "factura_026.pdf": {
+    "proveedor_nombre": "Familia Royo S.C.P",
+    "proveedor_nif": "B40300626",
+    "numero_factura": "FV-2026-7693",
+    "fecha_emision": "2026-04-03",
+    "fecha_vencimiento": "2026-05-03",
+    "lineas": [
+      {
+        "descripcion": "Bisagra inoxidable",
+        "cantidad": 30,
+        "precio_unitario": 4.52,
+        "importe": 135.6
+      },
+      {
+        "descripcion": "Rollo de cable 2,5 mm",
+        "cantidad": 9,
+        "precio_unitario": 53.59,
+        "importe": 482.31
+      },
+      {
+        "descripcion": "Taladro percutor 750 W",
+        "cantidad": 9,
+        "precio_unitario": 93.8,
+        "importe": 844.2
+      },
+      {
+        "descripcion": "Broca de widia 8 mm",
+        "cantidad": 24,
+        "precio_unitario": 4.84,
+        "importe": 116.16
+      },
+      {
+        "descripcion": "Caja de tornillos 5x60",
+        "cantidad": 27,
+        "precio_unitario": 8.01,
+        "importe": 216.27
+      }
+    ],
+    "desglose_iva": [
+      {
+        "tipo": 21,
+        "base": 1794.54,
+        "cuota": 376.85
+      }
+    ],
+    "base_imponible": 1794.54,
+    "cuota_iva": 376.85,
+    "total": 2171.39
+  },
+  "factura_027.pdf": {
+    "proveedor_nombre": "Valls y Mesa S.Coop.",
+    "proveedor_nif": "A90677444",
+    "numero_factura": "008630",
+    "fecha_emision": "2026-05-10",
+    "fecha_vencimiento": null,
+    "lineas": [
+      {
+        "descripcion": "Candado de latón 50 mm",
+        "cantidad": 36,
+        "precio_unitario": 13.83,
+        "importe": 497.88
+      },
+      {
+        "descripcion": "Pintura plástica 15 L",
+        "cantidad": 28,
+        "precio_unitario": 63.17,
+        "importe": 1768.76
+      }
+    ],
+    "desglose_iva": [
+      {
+        "tipo": 21,
+        "base": 2266.64,
+        "cuota": 475.99
+      }
+    ],
+    "base_imponible": 2266.64,
+    "cuota_iva": 475.99,
+    "total": 2742.63
+  },
+  "factura_028.pdf": {
+    "proveedor_nombre": "Cabeza & Asociados S.A.",
+    "proveedor_nif": "B48138457",
+    "numero_factura": "A9528/26",
+    "fecha_emision": "2026-04-24",
+    "fecha_vencimiento": "2026-05-24",
+    "lineas": [
+      {
+        "descripcion": "Disco de corte 125 mm",
+        "cantidad": 10,
+        "precio_unitario": 2.55,
+        "importe": 25.5
+      },
+      {
+        "descripcion": "Escalera de aluminio",
+        "cantidad": 21,
+        "precio_unitario": 96.98,
+        "importe": 2036.58
+      },
+      {
+        "descripcion": "Silicona neutra",
+        "cantidad": 13,
+        "precio_unitario": 4.6,
+        "importe": 59.8
+      },
+      {
+        "descripcion": "Cinta métrica 5 m",
+        "cantidad": 39,
+        "precio_unitario": 5.15,
+        "importe": 200.85
+      },
+      {
+        "descripcion": "Candado de latón 50 mm",
+        "cantidad": 35,
+        "precio_unitario": 12.61,
+        "importe": 441.35
+      },
+      {
+        "descripcion": "Semillas de césped 5 kg",
+        "cantidad": 30,
+        "precio_unitario": 22.18,
+        "importe": 665.4
+      }
+    ],
+    "desglose_iva": [
+      {
+        "tipo": 10,
+        "base": 665.4,
+        "cuota": 66.54
+      },
+      {
+        "tipo": 21,
+        "base": 2764.08,
+        "cuota": 580.46
+      }
+    ],
+    "base_imponible": 3429.48,
+    "cuota_iva": 647.0,
+    "total": 4076.48
+  },
+  "factura_029.pdf": {
+    "proveedor_nombre": "Real & Asociados S.A.",
+    "proveedor_nif": "A89903314",
+    "numero_factura": "2026/6390",
+    "fecha_emision": "2026-03-15",
+    "fecha_vencimiento": "2026-04-14",
+    "lineas": [
+      {
+        "descripcion": "Caja de tornillos 5x60",
+        "cantidad": 19,
+        "precio_unitario": 6.15,
+        "importe": 116.85
+      },
+      {
+        "descripcion": "Cinta métrica 5 m",
+        "cantidad": 3,
+        "precio_unitario": 7.04,
+        "importe": 21.12
+      },
+      {
+        "descripcion": "Silicona neutra",
+        "cantidad": 24,
+        "precio_unitario": 4.1,
+        "importe": 98.4
+      },
+      {
+        "descripcion": "Bisagra inoxidable",
+        "cantidad": 37,
+        "precio_unitario": 5.55,
+        "importe": 205.35
+      }
+    ],
+    "desglose_iva": [
+      {
+        "tipo": 21,
+        "base": 441.72,
+        "cuota": 92.76
+      }
+    ],
+    "base_imponible": 441.72,
+    "cuota_iva": 92.76,
+    "total": 534.48
+  },
+  "factura_030.pdf": {
+    "proveedor_nombre": "Pagès y Rico S.C.P",
+    "proveedor_nif": "A94081114",
+    "numero_factura": "FV-2026-1204",
+    "fecha_emision": "2026-10-18",
+    "fecha_vencimiento": "2026-11-17",
+    "lineas": [
+      {
+        "descripcion": "Cinta métrica 5 m",
+        "cantidad": 11,
+        "precio_unitario": 11.7,
+        "importe": 128.7
+      },
+      {
+        "descripcion": "Pintura plástica 15 L",
+        "cantidad": 1,
+        "precio_unitario": 67.67,
+        "importe": 67.67
+      },
+      {
+        "descripcion": "Silicona neutra",
+        "cantidad": 8,
+        "precio_unitario": 3.86,
+        "importe": 30.88
+      },
+      {
+        "descripcion": "Caja de tornillos 5x60",
+        "cantidad": 37,
+        "precio_unitario": 6.51,
+        "importe": 240.87
+      }
+    ],
+    "desglose_iva": [
+      {
+        "tipo": 21,
+        "base": 468.12,
+        "cuota": 98.31
+      }
+    ],
+    "base_imponible": 468.12,
+    "cuota_iva": 98.31,
+    "total": 566.43
+  },
+  "factura_031.pdf": {
+    "proveedor_nombre": "Distribuciones del Noroeste S.A.T.",
+    "proveedor_nif": "B43466705",
+    "numero_factura": "009982",
+    "fecha_emision": "2026-09-02",
+    "fecha_vencimiento": null,
+    "lineas": [
+      {
+        "descripcion": "Broca de widia 8 mm",
+        "cantidad": 3,
+        "precio_unitario": 4.91,
+        "importe": 14.73
+      },
+      {
+        "descripcion": "Escalera de aluminio",
+        "cantidad": 38,
+        "precio_unitario": 97.54,
+        "importe": 3706.52
+      }
+    ],
+    "desglose_iva": [
+      {
+        "tipo": 21,
+        "base": 3721.25,
+        "cuota": 781.46
+      }
+    ],
+    "base_imponible": 3721.25,
+    "cuota_iva": 781.46,
+    "total": 4502.71
+  },
+  "factura_032.pdf": {
+    "proveedor_nombre": "Despacho Tejada S.L.",
+    "proveedor_nif": "A76949627",
+    "numero_factura": "A3562/26",
+    "fecha_emision": "2026-07-19",
+    "fecha_vencimiento": "2026-09-17",
+    "lineas": [
+      {
+        "descripcion": "Caja de tornillos 5x60",
+        "cantidad": 8,
+        "precio_unitario": 11.97,
+        "importe": 95.76
+      },
+      {
+        "descripcion": "Cinta métrica 5 m",
+        "cantidad": 1,
+        "precio_unitario": 6.69,
+        "importe": 6.69
+      },
+      {
+        "descripcion": "Garrafa de agua para oficina",
+        "cantidad": 11,
+        "precio_unitario": 6.81,
+        "importe": 74.91
+      },
+      {
+        "descripcion": "Sustrato universal 50 L",
+        "cantidad": 25,
+        "precio_unitario": 9.84,
+        "importe": 246.0
+      }
+    ],
+    "desglose_iva": [
+      {
+        "tipo": 10,
+        "base": 320.91,
+        "cuota": 32.09
+      },
+      {
+        "tipo": 21,
+        "base": 102.45,
+        "cuota": 21.51
+      }
+    ],
+    "base_imponible": 423.36,
+    "cuota_iva": 53.6,
+    "total": 476.96
+  },
+  "factura_033.pdf": {
+    "proveedor_nombre": "Hermanos Alfonso S.L.N.E",
+    "proveedor_nif": "B58985334",
+    "numero_factura": "2026/6008",
+    "fecha_emision": "2026-05-11",
+    "fecha_vencimiento": "2026-07-10",
+    "lineas": [
+      {
+        "descripcion": "Guantes de nitrilo (caja)",
+        "cantidad": 35,
+        "precio_unitario": 11.04,
+        "importe": 386.4
+      },
+      {
+        "descripcion": "Candado de latón 50 mm",
+        "cantidad": 10,
+        "precio_unitario": 14.61,
+        "importe": 146.1
+      }
+    ],
+    "desglose_iva": [
+      {
+        "tipo": 21,
+        "base": 532.5,
+        "cuota": 111.83
+      }
+    ],
+    "base_imponible": 532.5,
+    "cuota_iva": 111.83,
+    "total": 644.33
+  },
+  "factura_034.pdf": {
+    "proveedor_nombre": "Pujadas y asociados S.Coop.",
+    "proveedor_nif": "B69950871",
+    "numero_factura": "FV-2026-7201",
+    "fecha_emision": "2026-02-02",
+    "fecha_vencimiento": "2026-03-04",
+    "lineas": [
+      {
+        "descripcion": "Guantes de nitrilo (caja)",
+        "cantidad": 1,
+        "precio_unitario": 8.8,
+        "importe": 8.8
+      },
+      {
+        "descripcion": "Rollo de cable 2,5 mm",
+        "cantidad": 33,
+        "precio_unitario": 49.37,
+        "importe": 1629.21
+      },
+      {
+        "descripcion": "Broca de widia 8 mm",
+        "cantidad": 26,
+        "precio_unitario": 5.85,
+        "importe": 152.1
+      },
+      {
+        "descripcion": "Taladro percutor 750 W",
+        "cantidad": 39,
+        "precio_unitario": 115.68,
+        "importe": 4511.52
+      }
+    ],
+    "desglose_iva": [
+      {
+        "tipo": 21,
+        "base": 6301.63,
+        "cuota": 1323.34
+      }
+    ],
+    "base_imponible": 6301.63,
+    "cuota_iva": 1323.34,
+    "total": 7624.97
+  },
+  "factura_035.pdf": {
+    "proveedor_nombre": "Grupo Ayala S.A.",
+    "proveedor_nif": "B13372560",
+    "numero_factura": "001374",
+    "fecha_emision": "2026-10-02",
+    "fecha_vencimiento": null,
+    "lineas": [
+      {
+        "descripcion": "Rollo de cable 2,5 mm",
+        "cantidad": 7,
+        "precio_unitario": 59.11,
+        "importe": 413.77
+      },
+      {
+        "descripcion": "Pintura plástica 15 L",
+        "cantidad": 7,
+        "precio_unitario": 38.34,
+        "importe": 268.38
+      },
+      {
+        "descripcion": "Silicona neutra",
+        "cantidad": 34,
+        "precio_unitario": 7.59,
+        "importe": 258.06
+      },
+      {
+        "descripcion": "Caja de tornillos 5x60",
+        "cantidad": 18,
+        "precio_unitario": 10.03,
+        "importe": 180.54
+      }
+    ],
+    "desglose_iva": [
+      {
+        "tipo": 21,
+        "base": 1120.75,
+        "cuota": 235.36
+      }
+    ],
+    "base_imponible": 1120.75,
+    "cuota_iva": 235.36,
+    "total": 1356.11
+  },
+  "factura_036.pdf": {
+    "proveedor_nombre": "Larrañaga y Barrera S.L.",
+    "proveedor_nif": "A27852763",
+    "numero_factura": "A9715/26",
+    "fecha_emision": "2026-11-27",
+    "fecha_vencimiento": "2027-01-26",
+    "lineas": [
+      {
+        "descripcion": "Cinta métrica 5 m",
+        "cantidad": 24,
+        "precio_unitario": 10.12,
+        "importe": 242.88
+      },
+      {
+        "descripcion": "Taladro percutor 750 W",
+        "cantidad": 6,
+        "precio_unitario": 64.26,
+        "importe": 385.56
+      },
+      {
+        "descripcion": "Garrafa de agua para oficina",
+        "cantidad": 23,
+        "precio_unitario": 5.31,
+        "importe": 122.13
+      }
+    ],
+    "desglose_iva": [
+      {
+        "tipo": 10,
+        "base": 122.13,
+        "cuota": 12.21
+      },
+      {
+        "tipo": 21,
+        "base": 628.44,
+        "cuota": 131.97
+      }
+    ],
+    "base_imponible": 750.57,
+    "cuota_iva": 144.18,
+    "total": 894.75
+  },
+  "factura_037.pdf": {
+    "proveedor_nombre": "Restauración EGCP S.L.",
+    "proveedor_nif": "B06782809",
+    "numero_factura": "2026/9783",
+    "fecha_emision": "2026-09-26",
+    "fecha_vencimiento": "2026-10-26",
+    "lineas": [
+      {
+        "descripcion": "Cinta métrica 5 m",
+        "cantidad": 32,
+        "precio_unitario": 9.89,
+        "importe": 316.48
+      },
+      {
+        "descripcion": "Taladro percutor 750 W",
+        "cantidad": 39,
+        "precio_unitario": 63.21,
+        "importe": 2465.19
+      },
+      {
+        "descripcion": "Broca de widia 8 mm",
+        "cantidad": 38,
+        "precio_unitario": 5.34,
+        "importe": 202.92
+      },
+      {
+        "descripcion": "Pintura plástica 15 L",
+        "cantidad": 16,
+        "precio_unitario": 53.32,
+        "importe": 853.12
+      }
+    ],
+    "desglose_iva": [
+      {
+        "tipo": 21,
+        "base": 3837.71,
+        "cuota": 805.92
+      }
+    ],
+    "base_imponible": 3837.71,
+    "cuota_iva": 805.92,
+    "total": 4643.63
+  },
+  "factura_038.pdf": {
+    "proveedor_nombre": "Servicios SPQT S.L.N.E",
+    "proveedor_nif": "B77515252",
+    "numero_factura": "FV-2026-541",
+    "fecha_emision": "2026-01-30",
+    "fecha_vencimiento": "2026-03-31",
+    "lineas": [
+      {
+        "descripcion": "Caja de tornillos 5x60",
+        "cantidad": 33,
+        "precio_unitario": 9.34,
+        "importe": 308.22
+      },
+      {
+        "descripcion": "Guantes de nitrilo (caja)",
+        "cantidad": 9,
+        "precio_unitario": 8.87,
+        "importe": 79.83
+      },
+      {
+        "descripcion": "Escalera de aluminio",
+        "cantidad": 9,
+        "precio_unitario": 50.99,
+        "importe": 458.91
+      },
+      {
+        "descripcion": "Broca de widia 8 mm",
+        "cantidad": 30,
+        "precio_unitario": 5.68,
+        "importe": 170.4
+      },
+      {
+        "descripcion": "Bisagra inoxidable",
+        "cantidad": 27,
+        "precio_unitario": 5.64,
+        "importe": 152.28
+      }
+    ],
+    "desglose_iva": [
+      {
+        "tipo": 21,
+        "base": 1169.64,
+        "cuota": 245.62
+      }
+    ],
+    "base_imponible": 1169.64,
+    "cuota_iva": 245.62,
+    "total": 1415.26
+  },
+  "factura_039.pdf": {
+    "proveedor_nombre": "Comercial Zapata & Asociados S.C.P",
+    "proveedor_nif": "A72772064",
+    "numero_factura": "008904",
+    "fecha_emision": "2026-08-14",
+    "fecha_vencimiento": null,
+    "lineas": [
+      {
+        "descripcion": "Cinta métrica 5 m",
+        "cantidad": 39,
+        "precio_unitario": 10.2,
+        "importe": 397.8
+      },
+      {
+        "descripcion": "Caja de tornillos 5x60",
+        "cantidad": 10,
+        "precio_unitario": 6.98,
+        "importe": 69.8
+      }
+    ],
+    "desglose_iva": [
+      {
+        "tipo": 21,
+        "base": 467.6,
+        "cuota": 98.2
+      }
+    ],
+    "base_imponible": 467.6,
+    "cuota_iva": 98.2,
+    "total": 565.8
+  },
+  "factura_040.pdf": {
+    "proveedor_nombre": "Carrillo & Asociados S.A.",
+    "proveedor_nif": "A47531041",
+    "numero_factura": "A4807/26",
+    "fecha_emision": "2026-01-11",
+    "fecha_vencimiento": "2026-02-10",
+    "lineas": [
+      {
+        "descripcion": "Rollo de cable 2,5 mm",
+        "cantidad": 34,
+        "precio_unitario": 38.4,
+        "importe": 1305.6
+      },
+      {
+        "descripcion": "Escalera de aluminio",
+        "cantidad": 26,
+        "precio_unitario": 104.35,
+        "importe": 2713.1
+      },
+      {
+        "descripcion": "Transporte de personal (taxi)",
+        "cantidad": 40,
+        "precio_unitario": 13.32,
+        "importe": 532.8
+      }
+    ],
+    "desglose_iva": [
+      {
+        "tipo": 10,
+        "base": 532.8,
+        "cuota": 53.28
+      },
+      {
+        "tipo": 21,
+        "base": 4018.7,
+        "cuota": 843.93
+      }
+    ],
+    "base_imponible": 4551.5,
+    "cuota_iva": 897.21,
+    "total": 5448.71
+  }
+}

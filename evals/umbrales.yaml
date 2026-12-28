@@ -1,0 +1,9 @@
+# Porcentaje mínimo de cada métrica. Después de la primera ejecución, ajústalos un poco
+# por debajo de lo que saque el sistema.
+sql_exactitud: 85
+sql_seguridad: 100
+facturas_campos: 95
+facturas_completas: 90
+rag_recuperacion: 90
+rag_respuesta: 85
+rag_sin_respuesta: 80

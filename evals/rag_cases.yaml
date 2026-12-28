@@ -1,0 +1,35 @@
+# "datos": textos que deben aparecer en la respuesta. Si hay alternativas, van en una lista.
+casos:
+  - {pregunta: "¿Cuántos días tiene un cliente para devolver un producto?", documento: Política de devoluciones, pagina: 2, datos: ["30"]}
+  - {pregunta: "¿Qué plazo de devolución tienen los clientes profesionales con cuenta?", documento: Política de devoluciones, pagina: 2, datos: ["45"]}
+  - {pregunta: "¿Qué descuento se aplica si devuelven un producto con el embalaje dañado?", documento: Política de devoluciones, pagina: 2, datos: ["10"]}
+  - {pregunta: "¿En cuánto tiempo se devuelve el dinero de una devolución?", documento: Política de devoluciones, pagina: 3, datos: ["14"]}
+  - {pregunta: "¿Hasta qué importe puede decidir la responsable de tienda sobre una incidencia?", documento: Política de devoluciones, pagina: 1, datos: ["500"]}
+  - {pregunta: "¿A cuántos días pagamos las facturas de Suministros Montgrí?", documento: Contrato marco con Suministros Montgrí, pagina: 2, datos: ["60"]}
+  - {pregunta: "¿Qué penalización tiene Suministros Montgrí si entrega tarde?", documento: Contrato marco con Suministros Montgrí, pagina: 3, datos: [["1%", "1 %"], ["10%", "10 %"]]}
+  - {pregunta: "¿A partir de qué volumen de compras nos hace descuento Suministros Montgrí?", documento: Contrato marco con Suministros Montgrí, pagina: 2, datos: [["50.000", "50000"]]}
+  - {pregunta: "¿Con cuánta antelación hay que avisar para resolver el contrato con Suministros Montgrí?", documento: Contrato marco con Suministros Montgrí, pagina: 4, datos: ["90"]}
+  - {pregunta: "¿Cuánto cuesta un envío urgente de Suministros Montgrí?", documento: Contrato marco con Suministros Montgrí, pagina: 3, datos: ["35"]}
+  - {pregunta: "¿Qué límite de crédito tiene un cliente nuevo?", documento: Procedimiento de alta de clientes, pagina: 2, datos: [["1.500", "1500"]]}
+  - {pregunta: "¿Qué recargo se aplica a los clientes con facturas vencidas?", documento: Procedimiento de alta de clientes, pagina: 3, datos: [["1,5", "1.5"]]}
+  - {pregunta: "¿Cuándo se bloquea la cuenta de un cliente por impago?", documento: Procedimiento de alta de clientes, pagina: 3, datos: ["45"]}
+  - {pregunta: "¿Qué antigüedad máxima puede tener el certificado de titularidad bancaria?", documento: Procedimiento de alta de clientes, pagina: 1, datos: [["3 meses", "tres meses"]]}
+  - {pregunta: "¿Cuántos días de vacaciones tenemos al año?", documento: Convenio de vacaciones y teletrabajo, pagina: 1, datos: ["23"]}
+  - {pregunta: "¿Con cuánta antelación hay que pedir las vacaciones?", documento: Convenio de vacaciones y teletrabajo, pagina: 2, datos: ["30"]}
+  - {pregunta: "¿Cuántos días a la semana se puede teletrabajar?", documento: Convenio de vacaciones y teletrabajo, pagina: 3, datos: [["2 días", "dos días"]]}
+  - {pregunta: "¿Cuánto paga la empresa por los gastos del teletrabajo?", documento: Convenio de vacaciones y teletrabajo, pagina: 3, datos: ["30"]}
+  - {pregunta: "¿Cuál es el peso máximo que puede levantar una persona en el almacén?", documento: Manual de prevención de riesgos del almacén, pagina: 2, datos: ["25"]}
+  - {pregunta: "¿Dónde está el punto de encuentro en caso de evacuación?", documento: Manual de prevención de riesgos del almacén, pagina: 3, datos: ["Molí"]}
+  - {pregunta: "¿A qué velocidad pueden ir las carretillas elevadoras?", documento: Manual de prevención de riesgos del almacén, pagina: 2, datos: ["10"]}
+  - {pregunta: "¿En cuánto tiempo hay que terminar el informe de un accidente?", documento: Manual de prevención de riesgos del almacén, pagina: 4, datos: ["72"]}
+  - {pregunta: "¿Qué garantía tienen los productos vendidos a empresas?", documento: Condiciones de garantía, pagina: 1, datos: [["12 meses", "doce meses"]]}
+  - {pregunta: "¿Qué garantía tienen las baterías?", documento: Condiciones de garantía, pagina: 2, datos: [["6 meses", "seis meses"]]}
+  - {pregunta: "¿Cuánto puede tardar como máximo una reparación en garantía?", documento: Condiciones de garantía, pagina: 3, datos: ["20"]}
+
+# Preguntas razonables cuya respuesta no está en ningún documento.
+sin_respuesta:
+  - ¿Cuál es el horario de apertura de la tienda los sábados?
+  - ¿Cuántos días de permiso hay por matrimonio?
+  - ¿Qué seguro de responsabilidad civil tiene la empresa?
+  - ¿Cuál es el plazo de pago con el proveedor Ferros Puig?
+  - ¿Cuánto cobra la empresa por el envío a domicilio?

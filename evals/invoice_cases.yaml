@@ -1,0 +1,14 @@
+# Las respuestas correctas están en data/invoices/expected.json, que se genera a la vez
+# que los PDF. Aquí solo se dice qué facturas y qué campos se evalúan.
+archivos: "factura_*.pdf"
+campos:
+  - proveedor_nombre
+  - proveedor_nif
+  - numero_factura
+  - fecha_emision
+  - fecha_vencimiento
+  - lineas
+  - desglose_iva
+  - base_imponible
+  - cuota_iva
+  - total
