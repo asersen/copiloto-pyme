@@ -15,10 +15,13 @@ DIR_DOCUMENTOS = RAIZ / "data" / "docs"
 class Settings(BaseSettings):
     model_config = SettingsConfigDict(env_file=RAIZ / ".env", extra="ignore", env_ignore_empty=True)
 
-    llm_model: str = "claude-haiku-5-5"
-    llm_api_key: SecretStr | None = None
-    llm_precio_entrada: float = 0.10  # dólares por millón de tokens
-    llm_precio_salida: float = 0.50
+    llm_model: str | None = None  # por defecto, el primero de modelos.yaml con clave
+    gemini_api_key: SecretStr | None = None
+    groq_api_key: SecretStr | None = None
+    anthropic_api_key: SecretStr | None = None
+    openai_api_key: SecretStr | None = None
+    ollama_model: str | None = None
+    ollama_url: str = "http://localhost:11434/v1"
 
     database_url: str = "postgresql://copiloto:copiloto@localhost:5432/copiloto"
     database_url_ro: str = "postgresql://copiloto_ro:copiloto_ro@localhost:5432/copiloto"

@@ -35,6 +35,29 @@ def llamar(metodo: str, ruta: str, **opciones):
     return None
 
 
+def elegir_modelo() -> str | None:
+    """Selector en la barra lateral con los modelos que tienen clave."""
+    modelos = llamar("GET", "/modelos")
+    if modelos == []:
+        st.warning(
+            "No hay ningún modelo configurado. Consigue una clave gratuita en "
+            "[Google AI Studio](https://aistudio.google.com/apikey), escríbela en `.env` como "
+            "`GEMINI_API_KEY` y ejecuta `docker compose up -d`."
+        )
+    if not modelos:
+        return None
+    nombres = {m["id"]: m["nombre"] + (" · gratis" if m["gratis"] else "") for m in modelos}
+
+    def reiniciar():  # cada modelo tiene su propia memoria
+        st.session_state.mensajes, st.session_state.thread_id = [], None
+
+    with st.sidebar:
+        return st.selectbox(
+            "Modelo", nombres, format_func=nombres.get, on_change=reiniciar,
+            help="Al cambiar de modelo empieza una conversación nueva.",
+        )  # fmt: skip
+
+
 def texto_seguro(texto: str) -> str:
     return texto.replace("$", r"\$")  # Streamlit interpreta $...$ como una fórmula
 
@@ -65,10 +88,8 @@ def pintar_respuesta(r: dict) -> None:
     herramientas = ", ".join(NOMBRES[h] for h in dict.fromkeys(r["herramientas"])) or "ninguna"
     segundos = sum(p["segundos"] for p in r["pasos"])
     tokens = r["tokens_entrada"] + r["tokens_salida"]
-    st.caption(
-        f"Herramientas: {herramientas} · {segundos:.1f} s · {tokens} tokens · "
-        rf"{r['coste_usd']:.5f} \$"
-    )
+    coste = rf"{r['coste_usd']:.5f} \$" if r["coste_usd"] else "gratis"
+    st.caption(f"Herramientas: {herramientas} · {segundos:.1f} s · {tokens} tokens · {coste}")
 
 
 def pintar_factura(r: dict) -> None:
@@ -94,7 +115,7 @@ def pintar_factura(r: dict) -> None:
     st.json(f, expanded=False)
 
 
-def pestana_chat() -> None:
+def pestana_chat(modelo: str | None) -> None:
     estado = st.session_state
     estado.setdefault("mensajes", [])
     estado.setdefault("thread_id", None)
@@ -124,7 +145,9 @@ def pestana_chat() -> None:
                 st.markdown(texto_seguro(pregunta))
             with st.chat_message("assistant"):
                 with st.spinner("Buscando la respuesta..."):
-                    peticion = {"pregunta": pregunta, "thread_id": estado.thread_id}
+                    peticion = {
+                        "pregunta": pregunta, "thread_id": estado.thread_id, "modelo": modelo,
+                    }  # fmt: skip
                     r = llamar("POST", "/chat", json=peticion)
                 if r:
                     pintar_respuesta(r)
@@ -135,13 +158,13 @@ def pestana_chat() -> None:
                     ]
 
 
-def pestana_facturas() -> None:
+def pestana_facturas(modelo: str | None) -> None:
     st.markdown("Sube una factura en PDF. En `data/invoices` hay 40 para probar.")
     archivo = st.file_uploader("Factura en PDF", type="pdf")
     if archivo and st.button("Extraer datos", type="primary"):
         with st.spinner("Leyendo la factura..."):
             pdf = {"archivo": (archivo.name, archivo.getvalue(), "application/pdf")}
-            r = llamar("POST", "/facturas/extraer", files=pdf)
+            r = llamar("POST", "/facturas/extraer", files=pdf, data={"modelo": modelo or ""})
         if r:
             pintar_factura(r)
 
@@ -167,10 +190,11 @@ st.title("Copiloto Pyme")
 st.caption(
     "Asistente de Ferretería Ter, S.L., una empresa ficticia. Todos los datos son inventados."
 )
+modelo = elegir_modelo()
 chat, facturas, documentos = st.tabs(["Chat", "Facturas", "Documentos"])
 with chat:
-    pestana_chat()
+    pestana_chat(modelo)
 with facturas:
-    pestana_facturas()
+    pestana_facturas(modelo)
 with documentos:
     pestana_documentos()

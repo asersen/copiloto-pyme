@@ -1,0 +1,30 @@
+# Modelos que se pueden elegir en la demo, por orden de preferencia.
+# Solo aparecen los que tienen su clave en .env.
+#
+# precio_entrada / precio_salida: dólares por millón de tokens (0 en los planes gratuitos).
+# por_minuto: máximo de llamadas por minuto. Los límites gratuitos cambian a menudo; mira
+# los tuyos en la web de cada proveedor.
+
+- id: gemini-3.5-flash-lite
+  nombre: Gemini 3.5 Flash-Lite
+  proveedor: gemini
+  gratis: true
+  por_minuto: 10
+
+- id: openai/gpt-oss-120b
+  nombre: GPT-OSS 120B (Groq)
+  proveedor: groq
+  gratis: true
+  por_minuto: 10
+
+- id: claude-haiku-5-5
+  nombre: Claude Haiku 5.5
+  proveedor: anthropic
+  precio_entrada: 0.10
+  precio_salida: 0.50
+
+- id: gpt-6-luna
+  nombre: GPT-6 Luna
+  proveedor: openai
+  precio_entrada: 0.10
+  precio_salida: 0.50

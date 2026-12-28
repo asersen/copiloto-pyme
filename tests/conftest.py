@@ -3,10 +3,14 @@ import os
 import pytest
 from langchain_core.messages import AIMessage
 
+from app.config import Settings
+
 # Los tests no usan el .env de quien los ejecuta ni descargan modelos.
+Settings.model_config["env_file"] = None
 os.environ.update(
-    LLM_API_KEY="", FECHA_REFERENCIA="2026-12-28", EMBEDDINGS_MODEL="pruebas",
-    LLM_MODEL="claude-haiku-5-5", LLM_PRECIO_ENTRADA="0.10", LLM_PRECIO_SALIDA="0.50",
+    FECHA_REFERENCIA="2026-12-28", EMBEDDINGS_MODEL="pruebas", LLM_MODEL="claude-haiku-5-5",
+    GEMINI_API_KEY="", GROQ_API_KEY="", OPENAI_API_KEY="", OLLAMA_MODEL="",
+    ANTHROPIC_API_KEY="clave-de-prueba",
 )  # fmt: skip
 USO = {"input_tokens": 100, "output_tokens": 20, "total_tokens": 120}
 
@@ -50,7 +54,6 @@ def llm_falso(monkeypatch):
     def preparar(*respuestas) -> LLMFalso:
         falso = LLMFalso(*respuestas)
         monkeypatch.setattr("app.llm.get_llm", lambda: falso)
-        monkeypatch.setattr("app.agent.graph.get_llm", lambda: falso)
         return falso
 
     return preparar

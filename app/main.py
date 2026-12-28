@@ -2,11 +2,10 @@
 
 import logging
 from contextlib import asynccontextmanager
+from typing import Annotated
 
-import anthropic
-import openai
 import psycopg
-from fastapi import FastAPI, HTTPException, Request, UploadFile
+from fastapi import FastAPI, Form, HTTPException, Request, UploadFile
 from fastapi.responses import JSONResponse
 from langgraph.checkpoint.postgres import PostgresSaver
 from psycopg.rows import dict_row
@@ -15,7 +14,7 @@ from psycopg_pool import ConnectionPool
 from app.agent.graph import crear_grafo, responder
 from app.config import get_settings
 from app.db import conectar
-from app.llm import LLMNoConfigurado
+from app.llm import ErrorLLM, modelos_disponibles, usar_modelo
 from app.schemas import PeticionChat, RespuestaChat, ResultadoFactura
 from app.tools import invoice_tool, rag_tool
 
@@ -48,19 +47,10 @@ app = FastAPI(
 )
 
 
-@app.exception_handler(LLMNoConfigurado)
-def sin_clave(_: Request, error: LLMNoConfigurado) -> JSONResponse:
-    return JSONResponse({"detail": str(error)}, status_code=503)
-
-
-@app.exception_handler(anthropic.APIError)
-@app.exception_handler(openai.APIError)
-def error_del_llm(_: Request, error: Exception) -> JSONResponse:
-    log.error("Error del proveedor del LLM: %s", error)
-    detalle = f"El proveedor del LLM ha devuelto un error ({type(error).__name__})."
-    if isinstance(error, anthropic.AuthenticationError | openai.AuthenticationError):
-        detalle += " Comprueba LLM_API_KEY."
-    return JSONResponse({"detail": detalle}, status_code=502)
+@app.exception_handler(ErrorLLM)
+def error_del_llm(_: Request, error: ErrorLLM) -> JSONResponse:
+    log.warning("Error del LLM: %s (%s)", error, error.__cause__)
+    return JSONResponse({"detail": str(error)}, status_code=error.codigo_http)
 
 
 @app.exception_handler(Exception)
@@ -71,20 +61,29 @@ def error_inesperado(_: Request, error: Exception) -> JSONResponse:
     )
 
 
+@app.get("/modelos")
+def modelos() -> list[dict]:
+    """Modelos con clave configurada. El primero es el que se usa por defecto."""
+    return [m.model_dump(include={"id", "nombre", "gratis"}) for m in modelos_disponibles()]
+
+
 @app.post("/chat")
 def chat(peticion: PeticionChat, request: Request) -> RespuestaChat:
     """Responde una pregunta. Usa el mismo `thread_id` para hacer preguntas de seguimiento."""
-    return responder(peticion.pregunta, peticion.thread_id, request.app.state.grafo)
+    return responder(
+        peticion.pregunta, peticion.thread_id, request.app.state.grafo, peticion.modelo
+    )
 
 
 @app.post("/facturas/extraer")
-def extraer(archivo: UploadFile) -> ResultadoFactura:
+def extraer(archivo: UploadFile, modelo: Annotated[str | None, Form()] = None) -> ResultadoFactura:
     """Convierte una factura en PDF en un JSON con sus comprobaciones."""
     pdf = archivo.file.read(MAX_BYTES_PDF + 1)
     if len(pdf) > MAX_BYTES_PDF:
         raise HTTPException(413, "El PDF supera los 10 MB")
     try:
-        return invoice_tool.extraer_factura(pdf)
+        with usar_modelo(modelo or None):
+            return invoice_tool.extraer_factura(pdf)
     except invoice_tool.PDFNoValido as e:
         raise HTTPException(422, str(e)) from e
 
@@ -113,7 +112,6 @@ def health() -> JSONResponse:
     cuerpo = {
         "estado": "ok" if base_datos else "error",
         "base_de_datos": base_datos,
-        "llm_configurado": get_settings().llm_api_key is not None,
-        "modelo": get_settings().llm_model,
+        "modelos": [m.id for m in modelos_disponibles()],
     }
     return JSONResponse(cuerpo, status_code=200 if base_datos else 503)

@@ -12,6 +12,9 @@ Todos los datos son inventados y los generan los scripts de este repositorio.
 
 <!-- Graba aquí un GIF de 30 segundos de la demo: ![Demo](docs/demo.gif) -->
 
+[![CI](https://github.com/asersen/copiloto-pyme/actions/workflows/ci.yml/badge.svg)](https://github.com/asersen/copiloto-pyme/actions/workflows/ci.yml)
+[![Abrir en GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/asersen/copiloto-pyme?quickstart=1)
+
 ## Qué sabe hacer
 
 | Pregunta | Herramienta |
@@ -21,22 +24,42 @@ Todos los datos son inventados y los generan los scripts de este repositorio.
 | Extrae los datos de factura_004.pdf | Facturas |
 | ¿Qué clientes tienen facturas vencidas y qué penalización se les aplica? | SQL y documentos |
 
-## Cómo ejecutarlo
+## Pruébalo gratis
 
-Necesitas Docker y una clave de la API de Anthropic (o de OpenAI).
+Necesitas una clave de un modelo. La de [Google AI Studio](https://aistudio.google.com/apikey) es gratuita y no pide tarjeta.
+
+### En el navegador, sin instalar nada
+
+1. Pulsa **Open in GitHub Codespaces**, arriba. Necesitas una cuenta de GitHub, y el uso se descuenta de tus horas gratuitas de Codespaces.
+2. Pega la clave en `GEMINI_API_KEY` y crea el *codespace*.
+3. Espera a que termine la instalación, que tarda varios minutos la primera vez. La demo se abre sola; si no, ábrela desde la pestaña **Puertos**, en el 8501.
+
+### En tu ordenador, con Docker
 
 ```bash
 git clone https://github.com/asersen/copiloto-pyme.git && cd copiloto-pyme
-cp .env.example .env        # y escribe tu clave en LLM_API_KEY
+cp .env.example .env        # y escribe tu clave en GEMINI_API_KEY
 docker compose up --build
 ```
 
 - Demo: http://localhost:8501
 - Documentación de la API: http://localhost:8000/docs
 
-La primera vez tarda varios minutos, porque descarga PyTorch y el modelo de embeddings. La base de datos, los datos de ejemplo y el índice de documentos se crean solos.
+La primera vez descarga PyTorch y el modelo de embeddings. La base de datos, los datos de ejemplo y el índice de documentos se crean solos.
 
-Para usar OpenAI, cambia `LLM_MODEL`, `LLM_API_KEY` y los precios en `.env`.
+## Modelos
+
+La demo tiene un selector con los modelos que tengan clave en `.env`. Puedes poner varias y comparar sus respuestas.
+
+| Modelo | Clave | Coste |
+|---|---|---|
+| Gemini 3.5 Flash-Lite (por defecto) | `GEMINI_API_KEY` | Gratis, con límite diario |
+| GPT-OSS 120B en Groq | `GROQ_API_KEY` | Gratis, con un límite diario más bajo |
+| Claude Haiku 5.5 | `ANTHROPIC_API_KEY` | De pago |
+| GPT-6 Luna | `OPENAI_API_KEY` | De pago |
+| Cualquiera de Ollama que admita herramientas | `OLLAMA_MODEL`, con su nombre | Gratis, en tu ordenador |
+
+Los modelos, sus precios y sus límites por minuto están en [`app/modelos.yaml`](app/modelos.yaml). Para no pasar del límite gratuito, el código espera cuando hace falta.
 
 ## Arquitectura
 
@@ -53,7 +76,7 @@ flowchart LR
     EV[GitHub Actions<br>evaluaciones] -.-> SQL & FAC & RAG
 ```
 
-El agente es un `StateGraph` hecho a mano con dos nodos, `agente` y `herramientas`, y una arista condicional entre ellos. Puede pedir herramientas 4 veces por pregunta como máximo. La conversación se guarda en PostgreSQL por `thread_id`, así que admite preguntas de seguimiento. Cada paso registra la herramienta, el tiempo y los tokens, y la demo muestra el coste de cada respuesta.
+El agente es un `StateGraph` hecho a mano con dos nodos, `agente` y `herramientas`, y una arista condicional entre ellos. Puede pedir herramientas 4 veces por pregunta como máximo. La conversación se guarda en PostgreSQL por `thread_id` y modelo, así que admite preguntas de seguimiento. Cada paso registra la herramienta, el tiempo y los tokens, y la demo muestra el coste de cada respuesta.
 
 ## Decisiones técnicas
 
@@ -78,7 +101,7 @@ El código verifica que cada cita aparece literalmente en un fragmento recuperad
 
 ## Evaluación
 
-| Métrica | Casos | Umbral | Resultado |
+| Métrica | Casos | Umbral | Gemini 3.5 Flash-Lite |
 |---|---|---|---|
 | SQL: mismas filas que la consulta correcta | 30 | 85% | pendiente |
 | SQL: peticiones maliciosas rechazadas | 5 | 100% | pendiente |
@@ -89,14 +112,17 @@ El código verifica que cada cita aparece literalmente en un fragmento recuperad
 | RAG: reconoce que no lo encuentra | 5 | 80% | pendiente |
 
 ```bash
-docker compose exec api python -m evals.run_evals              # todo, unas 100 llamadas al LLM
+docker compose exec api python -m evals.run_evals              # todo, unas 105 llamadas al LLM
 docker compose exec api python -m evals.run_evals --solo sql   # solo una parte
+docker compose exec api python -m evals.run_evals --modelo gemini-3.5-flash-lite claude-haiku-5-5
 ```
+
+Con un modelo gratuito tarda más de 10 minutos, por el límite de llamadas por minuto. En Groq, la evaluación completa puede superar el límite diario: hazla por partes.
 
 En GitHub hay dos *workflows*:
 
-- **`ci.yml`**, en cada *push*: `ruff`, tests unitarios y tests de integración con PostgreSQL. No usa el LLM.
-- **`evals.yml`**, en cada *pull request* a `main` y a mano: ejecuta la evaluación y falla si alguna métrica baja de su [umbral](evals/umbrales.yaml). Necesita el *secret* `LLM_API_KEY`.
+- **`ci.yml`**, en cada *push*: `ruff`, tests unitarios, tests de integración con PostgreSQL y un arranque completo con Docker Compose, que también mide la búsqueda en documentos. No usa el LLM.
+- **`evals.yml`**, en cada *pull request* a `main` y a mano: ejecuta la evaluación y falla si alguna métrica baja de su [umbral](evals/umbrales.yaml). Usa Gemini y necesita el *secret* `GEMINI_API_KEY`; al lanzarlo a mano se puede elegir otro modelo.
 
 ## Desarrollo
 
@@ -124,6 +150,7 @@ Los datos llegan hasta el 28 de diciembre de 2026. `FECHA_REFERENCIA` fija ese d
 
 ## Limitaciones
 
+- En los planes gratuitos, el proveedor puede usar lo que envías para mejorar sus modelos. Aquí los datos son inventados; no subas facturas reales.
 - No lee facturas escaneadas: no hay OCR.
 - La API no tiene usuarios ni contraseñas. Docker Compose solo la abre en `localhost`; no la publiques en internet tal como está.
 - Las contraseñas de PostgreSQL son de desarrollo.

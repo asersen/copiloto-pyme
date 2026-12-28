@@ -2,6 +2,8 @@
 
 python -m evals.run_evals                 # todo (unas 100 llamadas al LLM)
 python -m evals.run_evals --solo sql rag  # solo algunas partes
+python -m evals.run_evals --modelo gemini-3.5-flash-lite claude-haiku-5-5  # compara modelos
+python -m evals.run_evals --recuperacion  # solo la búsqueda en documentos, sin LLM
 python -m evals.run_evals --comprobar     # revisa los propios casos, sin LLM
 """
 
@@ -18,8 +20,8 @@ from pathlib import Path
 import pdfplumber
 import yaml
 
-from app.config import DIR_DOCUMENTOS, DIR_FACTURAS, get_settings
-from app.llm import Uso, get_llm, medir
+from app.config import DIR_DOCUMENTOS, DIR_FACTURAS
+from app.llm import Modelo, Uso, buscar_modelo, calcular_coste, medir, modelo_actual, usar_modelo
 from app.tools import invoice_tool, rag_tool, sql_tool
 from evals.metricas import campos_correctos, contiene_datos, mismas_filas
 
@@ -61,8 +63,10 @@ def cargar(nombre: str) -> dict:
 def en_paralelo(funcion: Callable, casos: list, total: Uso) -> list[tuple]:
     """Ejecuta los casos en varios hilos. Un caso que da error cuenta como fallo, no se oculta."""
 
+    modelo = modelo_actual().id  # los hilos no heredan el modelo elegido
+
     def uno(caso):
-        with medir() as uso:
+        with usar_modelo(modelo), medir() as uso:
             try:
                 return caso, funcion(caso), None, uso
             except Exception as e:
@@ -142,6 +146,15 @@ def evaluar_rag(uso: Uso) -> dict[str, Metrica]:
     }  # fmt: skip
 
 
+def evaluar_recuperacion() -> Metrica:
+    """Hit@5 por separado: solo usa los embeddings, así que es gratis."""
+    metrica = Metrica()
+    for caso in cargar("rag_cases.yaml")["casos"]:
+        paginas = [(f.documento, f.pagina) for f in rag_tool.buscar(caso["pregunta"])]
+        metrica.anotar((caso["documento"], caso["pagina"]) in paginas, caso["pregunta"])
+    return metrica
+
+
 EVALUACIONES = {"sql": evaluar_sql, "facturas": evaluar_facturas, "rag": evaluar_rag}
 
 
@@ -168,8 +181,9 @@ def comprobar_casos() -> list[str]:
     return errores
 
 
-def informe(metricas: dict[str, Metrica], umbrales: dict, uso: Uso) -> str:
-    lineas = ["| Métrica | Resultado | Umbral | |", "|---|---|---|---|"]
+def informe(metricas: dict[str, Metrica], umbrales: dict, uso: Uso, modelo: Modelo) -> str:
+    coste = calcular_coste(uso.entrada, uso.salida, modelo)
+    lineas = [f"### {modelo.nombre}", "", "| Métrica | Resultado | Umbral | |", "|---|---|---|---|"]
     for clave, m in metricas.items():
         icono = "✅" if m.porcentaje >= umbrales[clave] else "❌"
         lineas.append(
@@ -178,8 +192,8 @@ def informe(metricas: dict[str, Metrica], umbrales: dict, uso: Uso) -> str:
         )
     lineas += [
         "",
-        f"Modelo `{get_settings().llm_model}` · {uso.llamadas} llamadas · "
-        f"{uso.entrada + uso.salida:,} tokens · {uso.coste_usd:.4f} $".replace(",", "."),
+        f"{uso.llamadas} llamadas · {uso.entrada + uso.salida:,} tokens · ".replace(",", ".")
+        + (f"{coste:.4f} $" if coste else "gratis"),
     ]
     fallos = [f"- **{NOMBRES[c]}**: {f}" for c, m in metricas.items() for f in m.fallos]
     if fallos:
@@ -190,7 +204,9 @@ def informe(metricas: dict[str, Metrica], umbrales: dict, uso: Uso) -> str:
 def main() -> None:
     parser = argparse.ArgumentParser(description="Evaluación de Copiloto Pyme")
     parser.add_argument("--solo", nargs="+", choices=list(EVALUACIONES), default=list(EVALUACIONES))
+    parser.add_argument("--modelo", nargs="+", default=[None], help="uno o varios modelos")
     parser.add_argument("--comprobar", action="store_true", help="revisa los casos, sin LLM")
+    parser.add_argument("--recuperacion", action="store_true", help="solo Hit@5, sin LLM")
     args = parser.parse_args()
 
     if args.comprobar:
@@ -198,13 +214,23 @@ def main() -> None:
         print("\n".join(errores) or "Los casos de evaluación son correctos.")
         sys.exit(bool(errores))
 
-    get_llm()  # si falta la clave, falla aquí y no caso por caso
-    umbrales, uso, metricas = cargar("umbrales.yaml"), Uso(), {}
-    for parte in args.solo:
-        print(f"Evaluando {parte}...", flush=True)
-        metricas |= EVALUACIONES[parte](uso)
+    if args.recuperacion:
+        m = evaluar_recuperacion()
+        print(f"Hit@5: {m.porcentaje:.0f}% ({m.aciertos}/{m.total})", *m.fallos, sep="\n- ")
+        sys.exit(m.porcentaje < cargar("umbrales.yaml")["rag_recuperacion"])
 
-    texto = informe(metricas, umbrales, uso)
+    modelos = [buscar_modelo(m) for m in args.modelo]  # si falta una clave, falla ya
+    umbrales, informes, aprobado = cargar("umbrales.yaml"), [], True
+    for modelo in modelos:
+        uso, metricas = Uso(), {}
+        with usar_modelo(modelo.id):
+            for parte in args.solo:
+                print(f"{modelo.nombre}: evaluando {parte}...", flush=True)
+                metricas |= EVALUACIONES[parte](uso)
+        informes.append(informe(metricas, umbrales, uso, modelo))
+        aprobado &= all(m.porcentaje >= umbrales[c] for c, m in metricas.items())
+
+    texto = "\n\n".join(informes)
     print(f"\n{texto}")
     if resumen := os.environ.get("GITHUB_STEP_SUMMARY"):
         with open(resumen, "a", encoding="utf-8") as f:
@@ -212,7 +238,7 @@ def main() -> None:
     salida = CARPETA / "resultados"
     salida.mkdir(exist_ok=True)
     (salida / f"{datetime.now():%Y%m%d-%H%M%S}.md").write_text(texto, encoding="utf-8")
-    sys.exit(any(m.porcentaje < umbrales[c] for c, m in metricas.items()))
+    sys.exit(not aprobado)
 
 
 if __name__ == "__main__":

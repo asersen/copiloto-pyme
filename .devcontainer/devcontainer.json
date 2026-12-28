@@ -1,0 +1,28 @@
+{
+  "name": "Copiloto Pyme",
+  "image": "mcr.microsoft.com/devcontainers/base:ubuntu-24.04",
+  "features": {
+    "ghcr.io/devcontainers/features/docker-in-docker:2": {}
+  },
+  "hostRequirements": { "cpus": 2, "memory": "8gb", "storage": "32gb" },
+  "secrets": {
+    "GEMINI_API_KEY": {
+      "description": "Clave gratuita de Google AI Studio. Basta con una de estas claves.",
+      "documentationUrl": "https://aistudio.google.com/apikey"
+    },
+    "GROQ_API_KEY": {
+      "description": "Opcional: clave gratuita de Groq.",
+      "documentationUrl": "https://console.groq.com/keys"
+    }
+  },
+  "containerEnv": {
+    "STREAMLIT_SERVER_ENABLE_CORS": "false",
+    "STREAMLIT_SERVER_ENABLE_XSRF_PROTECTION": "false"
+  },
+  "postStartCommand": "docker compose up --build --detach",
+  "forwardPorts": [8501, 8000],
+  "portsAttributes": {
+    "8501": { "label": "Demo", "onAutoForward": "openPreview" },
+    "8000": { "label": "API", "onAutoForward": "silent" }
+  }
+}

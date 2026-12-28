@@ -21,10 +21,23 @@ services:
     build:
       context: .
       target: api
-    env_file: .env
+    env_file:
+      - path: .env
+        required: false
     environment:
-      DATABASE_URL: postgresql://copiloto:copiloto@db:5432/copiloto
-      DATABASE_URL_RO: postgresql://copiloto_ro:copiloto_ro@db:5432/copiloto
+      - DATABASE_URL=postgresql://copiloto:copiloto@db:5432/copiloto
+      - DATABASE_URL_RO=postgresql://copiloto_ro:copiloto_ro@db:5432/copiloto
+      - FECHA_REFERENCIA=${FECHA_REFERENCIA-2026-12-28}
+      - OLLAMA_URL=${OLLAMA_URL:-http://host.docker.internal:11434/v1}
+      # Sin valor: se toman de .env o del entorno (así llegan los secrets de Codespaces).
+      - GEMINI_API_KEY
+      - GROQ_API_KEY
+      - ANTHROPIC_API_KEY
+      - OPENAI_API_KEY
+      - OLLAMA_MODEL
+      - LLM_MODEL
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
     volumes:
       - modelos:/modelos
     ports:
@@ -45,6 +58,9 @@ services:
       target: ui
     environment:
       API_URL: http://api:8000
+      # Codespaces publica la demo detrás de un proxy y necesita desactivarlas.
+      STREAMLIT_SERVER_ENABLE_CORS: ${STREAMLIT_SERVER_ENABLE_CORS:-true}
+      STREAMLIT_SERVER_ENABLE_XSRF_PROTECTION: ${STREAMLIT_SERVER_ENABLE_XSRF_PROTECTION:-true}
     ports:
       - "127.0.0.1:8501:8501"
     depends_on:

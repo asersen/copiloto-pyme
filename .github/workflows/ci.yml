@@ -50,3 +50,17 @@ jobs:
       - run: psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f db/init.sql
       - run: python -m data.seed.generate --db
       - run: pytest -m integracion
+
+  docker:
+    name: Arranque con Docker Compose (sin LLM)
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker compose up --build --detach --wait --wait-timeout 900
+      - run: curl --fail --silent --show-error http://localhost:8000/health
+      - run: curl --fail --silent --show-error --output /dev/null http://localhost:8501
+      - name: Calidad de la búsqueda en documentos
+        run: docker compose exec -T api python -m evals.run_evals --recuperacion
+      - if: failure()
+        run: docker compose logs --tail 100

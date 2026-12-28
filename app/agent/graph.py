@@ -24,7 +24,7 @@ from langgraph.types import Overwrite
 
 from app.agent.prompts import AVISO_LIMITE, prompt_agente
 from app.config import get_settings
-from app.llm import calcular_coste, es_anthropic, get_llm, medir, registrar_uso
+from app.llm import ErrorLLM, calcular_coste, medir, pedir_con_herramientas, usar_modelo
 from app.schemas import Cita, Paso, RespuestaChat, ResultadoFactura, ResultadoSQL
 from app.tools import invoice_tool, rag_tool, sql_tool
 
@@ -95,16 +95,15 @@ def _recientes(mensajes: list[AnyMessage]) -> list[AnyMessage]:
 def nodo_agente(estado: Estado) -> dict:
     """El LLM decide si llama a una herramienta o si ya puede responder."""
     instrucciones = prompt_agente(get_settings().hoy)
-    herramientas = list(HERRAMIENTAS.values())
-    if estado["vueltas"] >= LIMITE_PASOS:
+    quedan_pasos = estado["vueltas"] < LIMITE_PASOS
+    if not quedan_pasos:
         instrucciones += f"\n\n{AVISO_LIMITE}"
-        ninguna = {"type": "none"} if es_anthropic() else "none"
-        llm = get_llm().bind_tools(herramientas, tool_choice=ninguna)
-    else:
-        llm = get_llm().bind_tools(herramientas)
     with medir() as uso:
-        mensaje = llm.invoke([SystemMessage(instrucciones), *_recientes(estado["messages"])])
-        registrar_uso(mensaje)
+        mensaje = pedir_con_herramientas(
+            [SystemMessage(instrucciones), *_recientes(estado["messages"])],
+            list(HERRAMIENTAS.values()),
+            permitir=quedan_pasos,
+        )
     paso = Paso(
         nodo="agente", segundos=uso.segundos, tokens_entrada=uso.entrada, tokens_salida=uso.salida
     )
@@ -119,11 +118,11 @@ def nodo_herramientas(estado: Estado) -> dict:
         with medir() as uso:
             try:
                 mensaje = HERRAMIENTAS[nombre].invoke({**llamada, "type": "tool_call"})
-            except Exception:
+            except Exception as e:
                 # El agente tiene que recibir siempre una respuesta por cada llamada.
                 log.exception("Ha fallado la herramienta %s", nombre)
                 mensaje = ToolMessage(
-                    "La herramienta ha fallado por un error interno.",
+                    str(e) if isinstance(e, ErrorLLM) else "Ha fallado por un error interno.",
                     tool_call_id=llamada["id"], name=nombre, status="error",
                 )  # fmt: skip
         # Los datos completos van al registro; en la memoria solo queda el texto.
@@ -161,13 +160,18 @@ def grafo_sin_memoria():
     return crear_grafo()
 
 
-def responder(pregunta: str, thread_id: str | None = None, grafo=None) -> RespuestaChat:
+def responder(
+    pregunta: str, thread_id: str | None = None, grafo=None, modelo: str | None = None
+) -> RespuestaChat:
     """Pasa una pregunta por el agente y reúne lo que necesita la API."""
     thread_id = thread_id or uuid.uuid4().hex
-    estado = (grafo or grafo_sin_memoria()).invoke(
-        {"messages": [HumanMessage(pregunta)], "vueltas": 0, "pasos": Overwrite([])},
-        {"configurable": {"thread_id": thread_id}},
-    )
+    with usar_modelo(modelo) as elegido:
+        # Cada modelo tiene su propia memoria: los mensajes guardados llevan datos internos
+        # del proveedor (como las firmas de razonamiento) que otro no aceptaría.
+        estado = (grafo or grafo_sin_memoria()).invoke(
+            {"messages": [HumanMessage(pregunta)], "vueltas": 0, "pasos": Overwrite([])},
+            {"configurable": {"thread_id": f"{elegido.id}:{thread_id}"}},
+        )
     pasos = [Paso(**p) for p in estado["pasos"]]
 
     def resultados(herramienta: str) -> list[dict]:
@@ -177,6 +181,7 @@ def responder(pregunta: str, thread_id: str | None = None, grafo=None) -> Respue
     return RespuestaChat(
         respuesta=estado["messages"][-1].text,
         thread_id=thread_id,
+        modelo=elegido.id,
         herramientas=[p.herramienta for p in pasos if p.herramienta],
         consultas_sql=[ResultadoSQL(**r) for r in resultados("consultar_base_datos")],
         citas=[Cita(**c) for r in resultados("consultar_documentos") for c in r["citas"]],
@@ -184,5 +189,5 @@ def responder(pregunta: str, thread_id: str | None = None, grafo=None) -> Respue
         pasos=[p.model_copy(update={"resultado": None}) for p in pasos],
         tokens_entrada=entrada,
         tokens_salida=salida,
-        coste_usd=round(calcular_coste(entrada, salida), 6),
+        coste_usd=round(calcular_coste(entrada, salida, elegido), 6),
     )

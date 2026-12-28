@@ -128,11 +128,13 @@ class Paso(BaseModel):
 class PeticionChat(BaseModel):
     pregunta: str = Field(min_length=1, max_length=2000)
     thread_id: str | None = Field(default=None, max_length=100)
+    modelo: str | None = Field(default=None, description="Uno de GET /modelos")
 
 
 class RespuestaChat(BaseModel):
     respuesta: str
     thread_id: str
+    modelo: str
     herramientas: list[str]
     consultas_sql: list[ResultadoSQL]
     citas: list[Cita]
