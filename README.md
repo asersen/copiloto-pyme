@@ -54,8 +54,9 @@ La demo tiene un selector con los modelos que tengan clave en `.env`. Puedes pon
 | Modelo | Clave | Coste |
 |---|---|---|
 | Gemini 3.5 Flash-Lite (por defecto) | `GEMINI_API_KEY` | Gratis, con límite diario |
+| Gemini 3.8 Flash | `GEMINI_API_KEY` | Gratis, unas 20 llamadas al día |
 | GPT-OSS 120B en Groq | `GROQ_API_KEY` | Gratis, con un límite diario más bajo |
-| Claude Haiku 5.5 | `ANTHROPIC_API_KEY` | De pago |
+| Claude Haiku 5.5 y Sonnet 5.6 | `ANTHROPIC_API_KEY` | De pago |
 | GPT-6 Luna | `OPENAI_API_KEY` | De pago |
 | Cualquiera de Ollama que admita herramientas | `OLLAMA_MODEL`, con su nombre | Gratis, en tu ordenador |
 
@@ -89,7 +90,7 @@ Si PostgreSQL devuelve un error, el LLM recibe el mensaje y corrige la consulta,
 
 ### Las cuentas de las facturas se comprueban en código
 
-Un LLM puede leer mal un número y devolver un total creíble pero incorrecto. Por eso el LLM solo lee, y [Python comprueba](app/tools/invoice_tool.py) el NIF con su carácter de control, la suma de las líneas, las cuotas de IVA, el total y las fechas. Las fechas las copia tal como están escritas, las convierte Python y se contrastan con el texto del PDF. Si algo no cuadra, se reintenta una vez con el error concreto. Si sigue sin cuadrar, la factura queda en estado `revisar`: nunca se cambia un dato para que cuadre.
+Un LLM puede leer mal un número y devolver un total creíble pero incorrecto. Por eso el LLM solo lee, y [Python comprueba](app/tools/invoice_tool.py) el NIF con su carácter de control, la suma de las líneas, las cuotas de IVA, el total y las fechas. De cada fecha, el LLM devuelve el texto exacto y su versión estándar. Python interpreta el texto (en español, catalán, inglés, francés y alemán) y comprueba que está en el PDF. Si no entiende el formato, o si es ambiguo como `03/05/2026` en una factura de fuera de Europa, usa la versión del LLM y marca la factura para revisar. Si algo no cuadra, se reintenta una vez con el error concreto. Si sigue sin cuadrar, la factura queda en estado `revisar`: nunca se cambia un dato para que cuadre.
 
 ### La búsqueda en documentos es híbrida
 
@@ -113,12 +114,33 @@ El código verifica que cada cita aparece literalmente en un fragmento recuperad
 
 Resultados del 1 de enero de 2027. Son datos ficticios y documentos bien estructurados: con facturas y documentos reales, los porcentajes serían más bajos.
 
-**Un fallo que encontró la evaluación.** En la primera ejecución solo 6 de las 40 facturas salieron perfectas: los importes eran correctos, pero fallaban las fechas, y ninguna comprobación lo detectaba. Ahora el LLM copia la fecha tal como está escrita, Python la convierte y comprueba que aparece en el PDF. Con ese cambio, las 40 son correctas.
+**Un fallo que encontró la evaluación.** En la primera ejecución solo 6 de las 40 facturas salieron perfectas: los importes eran correctos, pero fallaban las fechas, y ninguna comprobación lo detectaba. Ahora las fechas se interpretan y se comprueban en Python, y las 40 son correctas.
+
+### Comparativa de modelos
+
+Las 40 facturas normales son demasiado fáciles para comparar modelos. Por eso hay otras [12 difíciles](data/invoices_dificiles): cinco idiomas, descuentos, una devolución, dos páginas, fechas de pedido que despistan y un total equivocado a propósito.
+
+| 12 facturas difíciles | 100% correctas | Correctas o marcadas para revisar |
+|---|---|---|
+| Gemini 3.5 Flash-Lite, 1.ª ejecución | 12 | 12 |
+| Gemini 3.5 Flash-Lite, 2.ª ejecución | 10 | 11 |
+| Gemini 3.8 Flash | 7 (*) | 8 (*) |
+
+(*) Sus cinco fallos son el mismo: añadió el prefijo `ES` al NIF porque el prompt pedía el prefijo de país. Ya está corregido y falta repetir la prueba.
+
+- **Un modelo no responde siempre igual.** Con 12 casos y una o dos ejecuciones no se puede decir cuál es mejor.
+- **Lo importante es no fallar en silencio.** En la segunda ejecución, Flash-Lite leyó `03/05/2026` como 3 de mayo en una factura de Estados Unidos. La fecha estaba mal, pero el código la detectó como ambigua y la factura quedó para revisar.
+- **Queda un hueco.** En otra factura omitió «SAS» en el nombre del proveedor y se dio por buena: el nombre no se comprueba.
 
 ```bash
-docker compose exec api python -m evals.run_evals              # todo, unas 105 llamadas al LLM
+docker compose exec api python -m evals.run_evals --solo dificiles --modelo gemini-3.5-flash-lite gemini-3.8-flash
+```
+
+### Cómo ejecutarla
+
+```bash
+docker compose exec api python -m evals.run_evals              # todo, unas 120 llamadas al LLM
 docker compose exec api python -m evals.run_evals --solo sql   # solo una parte
-docker compose exec api python -m evals.run_evals --modelo gemini-3.5-flash-lite claude-haiku-5-5
 ```
 
 Con un modelo gratuito tarda más de 10 minutos, por el límite de llamadas por minuto. En Groq, la evaluación completa puede superar el límite diario: hazla por partes.
@@ -126,7 +148,7 @@ Con un modelo gratuito tarda más de 10 minutos, por el límite de llamadas por 
 En GitHub hay dos *workflows*:
 
 - **`ci.yml`**, en cada *push*: `ruff`, tests unitarios, tests de integración con PostgreSQL y un arranque completo con Docker Compose, que también mide la búsqueda en documentos. No usa el LLM.
-- **`evals.yml`**, en cada *pull request* a `main` y a mano: ejecuta la evaluación y falla si alguna métrica baja de su [umbral](evals/umbrales.yaml). Usa Gemini y necesita el *secret* `GEMINI_API_KEY`; al lanzarlo a mano se puede elegir otro modelo.
+- **`evals.yml`**, en cada *pull request* a `main` y a mano: ejecuta la evaluación y falla si alguna métrica baja de su [umbral](evals/umbrales.yaml). Usa Gemini y necesita el *secret* `GEMINI_API_KEY`; al lanzarlo a mano se pueden elegir otros modelos, o varios para compararlos.
 
 ## Desarrollo
 
@@ -146,7 +168,7 @@ streamlit run ui/streamlit_app.py
 | `app/` | API, agente y las tres herramientas |
 | `ui/` | Demo en Streamlit |
 | `data/seed/` | Scripts que generan los datos, con semilla fija |
-| `data/invoices/`, `data/docs/` | PDF generados y sus respuestas correctas |
+| `data/invoices/`, `data/invoices_dificiles/`, `data/docs/` | PDF generados y sus respuestas correctas |
 | `evals/` | Casos de evaluación, métricas y umbrales |
 | `tests/` | Tests sin LLM |
 
