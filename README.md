@@ -120,20 +120,22 @@ Resultados del 1 de enero de 2027. Son datos ficticios y documentos bien estruct
 
 Las 40 facturas normales son demasiado fáciles para comparar modelos. Por eso hay otras [12 difíciles](data/invoices_dificiles): cinco idiomas, descuentos, una devolución, dos páginas, fechas de pedido que despistan y un total equivocado a propósito.
 
-| 12 facturas difíciles | 100% correctas | Correctas o marcadas para revisar |
-|---|---|---|
-| Gemini 3.5 Flash-Lite, 1.ª ejecución | 12 | 12 |
-| Gemini 3.5 Flash-Lite, 2.ª ejecución | 10 | 11 |
-| Gemini 3.8 Flash | 7 (*) | 8 (*) |
+Cada modelo las leyó tres veces, 36 lecturas en total (1 de enero de 2027):
 
-(*) Sus cinco fallos son el mismo: añadió el prefijo `ES` al NIF porque el prompt pedía el prefijo de país. Ya está corregido y falta repetir la prueba.
+| Modelo | 100% correctas | Correctas o marcadas para revisar | Coste de las 36 | Coste por 1.000 |
+|---|---|---|---|---|
+| Gemini 3.5 Flash-Lite | 33 | 36 | Gratis | Plan gratuito |
+| **Claude Haiku 5.5** | **36** | **36** | **0,03 $** | **0,75 $** |
+| Claude Sonnet 5.6 | 36 | 36 | 0,44 $ | 12 $ |
 
-- **Un modelo no responde siempre igual.** Con 12 casos y una o dos ejecuciones no se puede decir cuál es mejor.
-- **Lo importante es no fallar en silencio.** En la segunda ejecución, Flash-Lite leyó `03/05/2026` como 3 de mayo en una factura de Estados Unidos. La fecha estaba mal, pero el código la detectó como ambigua y la factura quedó para revisar.
-- **Queda un hueco.** En otra factura omitió «SAS» en el nombre del proveedor y se dio por buena: el nombre no se comprueba.
+- **El más caro no aporta nada aquí.** Sonnet acierta lo mismo que Haiku y cuesta 16 veces más. Para esta tarea elegiría Haiku, y Flash-Lite para hacer pruebas.
+- **Lo importante es no fallar en silencio.** Los tres fallos de Flash-Lite son el mismo: lee `03/05/2026` como 3 de mayo en una factura de Estados Unidos. El código detecta que es ambigua y la factura queda para revisar.
+- **Un modelo no responde siempre igual.** En una prueba anterior, Flash-Lite también omitió «SAS» en el nombre de un proveedor y la factura se dio por buena, porque el nombre no se comprueba.
+- **Son pocos casos.** La diferencia entre Flash-Lite y los demás es una sola factura, repetida tres veces. Para decidir en una empresa real habría que medir con sus propias facturas.
 
 ```bash
-docker compose exec api python -m evals.run_evals --solo dificiles --modelo gemini-3.5-flash-lite gemini-3.8-flash
+docker compose exec api python -m evals.run_evals --solo dificiles \
+    --modelo gemini-3.5-flash-lite claude-haiku-5-5 claude-sonnet-5-6
 ```
 
 ### Cómo ejecutarla
