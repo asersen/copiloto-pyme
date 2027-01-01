@@ -2,6 +2,7 @@
 
 import hashlib
 import re
+import threading
 import unicodedata
 from functools import lru_cache
 
@@ -11,6 +12,7 @@ from app.config import get_settings
 
 DIMENSION = 384
 MODELO_PRUEBAS = "pruebas"
+_cerrojo = threading.Lock()
 
 
 class ModeloPruebas:
@@ -40,10 +42,16 @@ def _modelo():
     return SentenceTransformer(nombre)
 
 
+def _vectores(textos: list[str]) -> np.ndarray:
+    with _cerrojo:  # evita que varios hilos carguen el modelo a la vez
+        modelo = _modelo()
+    return modelo.encode(textos, normalize_embeddings=True)
+
+
 def embeber_pasajes(textos: list[str]) -> np.ndarray:
     # Los modelos E5 se entrenaron con estos prefijos: sin ellos, la búsqueda empeora.
-    return _modelo().encode([f"passage: {t}" for t in textos], normalize_embeddings=True)
+    return _vectores([f"passage: {t}" for t in textos])
 
 
 def embeber_consulta(texto: str) -> np.ndarray:
-    return _modelo().encode([f"query: {texto}"], normalize_embeddings=True)[0]
+    return _vectores([f"query: {texto}"])[0]

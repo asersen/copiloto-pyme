@@ -89,7 +89,7 @@ Si PostgreSQL devuelve un error, el LLM recibe el mensaje y corrige la consulta,
 
 ### Las cuentas de las facturas se comprueban en código
 
-Un LLM puede leer mal un número y devolver un total creíble pero incorrecto. Por eso el LLM solo lee, y [Python comprueba](app/tools/invoice_tool.py) el NIF con su carácter de control, la suma de las líneas, las cuotas de IVA, el total y las fechas. Si algo no cuadra, se reintenta una vez con el error concreto. Si sigue sin cuadrar, la factura queda en estado `revisar`: nunca se cambia un dato para que cuadre.
+Un LLM puede leer mal un número y devolver un total creíble pero incorrecto. Por eso el LLM solo lee, y [Python comprueba](app/tools/invoice_tool.py) el NIF con su carácter de control, la suma de las líneas, las cuotas de IVA, el total y las fechas. Las fechas las copia tal como están escritas, las convierte Python y se contrastan con el texto del PDF. Si algo no cuadra, se reintenta una vez con el error concreto. Si sigue sin cuadrar, la factura queda en estado `revisar`: nunca se cambia un dato para que cuadre.
 
 ### La búsqueda en documentos es híbrida
 

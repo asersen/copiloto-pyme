@@ -4,12 +4,17 @@ from datetime import date
 from decimal import Decimal
 from typing import Annotated, Any, Literal
 
-from pydantic import BaseModel, Field, PlainSerializer, WithJsonSchema
+from pydantic import BaseModel, BeforeValidator, Field, PlainSerializer, WithJsonSchema
+
+from app.fechas import convertir_fecha
 
 # Decimal en Python (para que las sumas sean exactas) y un simple número en JSON.
 Importe = Annotated[
     Decimal, WithJsonSchema({"type": "number"}), PlainSerializer(float, when_used="json")
 ]
+
+# El LLM copia la fecha como texto y la convierte Python.
+Fecha = Annotated[date, BeforeValidator(convertir_fecha), WithJsonSchema({"type": "string"})]
 
 
 # --- Funcionalidad 1: SQL -------------------------------------------------------------
@@ -54,8 +59,10 @@ class Factura(BaseModel):
     proveedor_nombre: str = Field(description="Quien emite la factura, no el cliente")
     proveedor_nif: str = Field(description="NIF o CIF de quien emite la factura")
     numero_factura: str
-    fecha_emision: date
-    fecha_vencimiento: date | None = Field(description="null si la factura no la indica")
+    fecha_emision: Fecha = Field(description="Copiada tal como aparece, sin cambiar el formato")
+    fecha_vencimiento: Annotated[Fecha | None, BeforeValidator(convertir_fecha)] = Field(
+        description="Copiada tal como aparece; null si la factura no la indica"
+    )
     lineas: list[LineaFactura]
     desglose_iva: list[TramoIVA] = Field(description="Un elemento por cada tipo de IVA")
     base_imponible: Importe = Field(description="Suma de todas las bases")

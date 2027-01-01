@@ -12,6 +12,7 @@ import pdfplumber
 
 from app.agent.prompts import PROMPT_FACTURA, prompt_reintento_factura
 from app.config import DIR_FACTURAS
+from app.fechas import buscar_fechas
 from app.llm import RespuestaNoValida, pedir_estructurado
 from app.nif import nif_valido
 from app.schemas import Comprobacion, Factura, ResultadoFactura
@@ -41,8 +42,11 @@ def _iguales(a: Decimal, b: Decimal) -> bool:
     return abs(a - b) <= TOLERANCIA
 
 
-def comprobar(f: Factura) -> list[Comprobacion]:
-    """Las cinco validaciones de negocio."""
+def comprobar(f: Factura, texto: str) -> list[Comprobacion]:
+    """Validaciones de negocio. `texto` es el del PDF, para contrastar las fechas."""
+    en_el_pdf = set(buscar_fechas(texto))
+    fechas = [d for d in (f.fecha_emision, f.fecha_vencimiento) if d]
+    sin_origen = [str(d) for d in fechas if d not in en_el_pdf]
     suma_lineas = sum((x.importe for x in f.lineas), Decimal(0))
     suma_bases = sum((t.base for t in f.desglose_iva), Decimal(0))
     suma_cuotas = sum((t.cuota for t in f.desglose_iva), Decimal(0))
@@ -79,6 +83,13 @@ def comprobar(f: Factura) -> list[Comprobacion]:
             detalle=f"{f.base_imponible} + {f.cuota_iva}, total {f.total}",
         ),
         Comprobacion(
+            nombre="Las fechas aparecen en el PDF",
+            ok=not sin_origen,
+            detalle=f"no aparece {', '.join(sin_origen)}"
+            if sin_origen
+            else ", ".join(map(str, fechas)),
+        ),
+        Comprobacion(
             nombre="El vencimiento no es anterior a la emisión",
             ok=vencimiento_ok,
             detalle=f"emisión {f.fecha_emision}, vence {f.fecha_vencimiento or 'no indicado'}",
@@ -102,7 +113,7 @@ def extraer_factura(pdf: bytes) -> ResultadoFactura:
             resultado.intentos = intento
             resultado.errores = resultado.errores or [str(e)]
             continue
-        comprobaciones = comprobar(factura)
+        comprobaciones = comprobar(factura, texto)
         errores = [f"{c.nombre}: {c.detalle}" for c in comprobaciones if not c.ok]
         resultado = ResultadoFactura(
             estado="revisar" if errores else "ok",

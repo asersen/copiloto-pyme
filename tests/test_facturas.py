@@ -23,8 +23,9 @@ def factura(**cambios) -> Factura:
     return Factura.model_validate(ESPERADO["factura_004.pdf"] | cambios)
 
 
-def falladas(f: Factura) -> list[str]:
-    return [c.nombre for c in comprobar(f) if not c.ok]
+def falladas(f: Factura, archivo: str = "factura_004.pdf") -> list[str]:
+    texto = leer_texto((DIR_FACTURAS / archivo).read_bytes())
+    return [c.nombre for c in comprobar(f, texto) if not c.ok]
 
 
 @pytest.mark.parametrize(
@@ -41,7 +42,7 @@ def test_nif_no_valido(nif):
 
 @pytest.mark.parametrize("archivo", ESPERADO)
 def test_las_facturas_generadas_cuadran(archivo):
-    assert not falladas(Factura.model_validate(ESPERADO[archivo]))
+    assert not falladas(Factura.model_validate(ESPERADO[archivo]), archivo)
 
 
 @pytest.mark.parametrize("archivo", list(ESPERADO)[:4])
@@ -59,8 +60,11 @@ def test_cada_validacion_detecta_su_error():
     ]
     assert falladas(factura(total=f.total + 1)) == ["Base más IVA es igual al total"]
     assert falladas(factura(fecha_vencimiento=date(2020, 1, 1))) == [
-        "El vencimiento no es anterior a la emisión"
+        "Las fechas aparecen en el PDF",
+        "El vencimiento no es anterior a la emisión",
     ]
+    # Una fecha creíble pero mal leída: 29/11/26 leído como 2025.
+    assert falladas(factura(fecha_emision="29/11/2025")) == ["Las fechas aparecen en el PDF"]
     tramos = f.model_dump()["desglose_iva"]
     tramos[0]["tipo"] = Decimal(4)
     assert falladas(factura(desglose_iva=tramos)) == ["La cuota de IVA es correcta"]
@@ -75,7 +79,7 @@ def test_tolerancia_de_un_centimo():
 def test_factura_correcta_a_la_primera(llm_falso):
     llm = llm_falso(factura())
     r = extraer_factura(PDF)
-    assert (r.estado, r.intentos, len(r.comprobaciones)) == ("ok", 1, 5)
+    assert (r.estado, r.intentos, len(r.comprobaciones)) == ("ok", 1, 6)
     assert "A5445/26" in llm.recibido[0][1][1]
 
 

@@ -111,11 +111,13 @@ def evaluar_facturas(uso: Uso) -> dict[str, Metrica]:
             obtenido = r.factura.model_dump(mode="json")
             detalle = campos_correctos(esperado[archivo], obtenido, config["campos"])
         else:
-            detalle = dict.fromkeys(config["campos"], False)
+            obtenido, detalle = {}, dict.fromkeys(config["campos"], False)
         for campo, ok in detalle.items():
-            campos.anotar(ok, f"{archivo}: {campo}")
+            valores = f"esperado {esperado[archivo][campo]}, obtenido {obtenido.get(campo)}"
+            campos.anotar(ok, f"{archivo}, {campo}: {valores}")
         mal = ", ".join(c for c, ok in detalle.items() if not ok)
-        completas.anotar(not mal, f"{archivo} -> {error or mal}")
+        aviso = f" (estado {r.estado!r})" if r else ""
+        completas.anotar(not mal, f"{archivo}{aviso} -> {error or mal}")
     return {"facturas_campos": campos, "facturas_completas": completas}
 
 

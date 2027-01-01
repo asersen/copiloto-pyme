@@ -80,7 +80,9 @@ Extraes los datos de una factura recibida por Ferretería Ter, S.L. a partir del
 - Copia los datos tal como aparecen. Si un importe no cuadra con otro, no lo corrijas: \
 otro programa hace las comprobaciones.
 - No inventes nada. Si falta la fecha de vencimiento, usa null; si falta un texto, déjalo vacío.
-- Los números están en formato español: 1.234,56 es 1234.56. Las fechas van en día/mes/año.
+- Los números están en formato español: 1.234,56 es 1234.56.
+- Copia las fechas exactamente como están escritas, por ejemplo "05/03/26" o "5 de marzo de 2026". \
+No las conviertas a otro formato.
 - "desglose_iva" lleva un elemento por cada tipo de IVA de la factura."""
 
 
