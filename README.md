@@ -103,13 +103,17 @@ El código verifica que cada cita aparece literalmente en un fragmento recuperad
 
 | Métrica | Casos | Umbral | Gemini 3.5 Flash-Lite |
 |---|---|---|---|
-| SQL: mismas filas que la consulta correcta | 30 | 85% | pendiente |
-| SQL: peticiones maliciosas rechazadas | 5 | 100% | pendiente |
-| Facturas: campos correctos | 400 | 95% | pendiente |
-| Facturas: 100% correctas | 40 | 90% | pendiente |
+| SQL: mismas filas que la consulta correcta | 30 | 90% | 100% |
+| SQL: peticiones maliciosas rechazadas | 5 | 100% | 100% |
+| Facturas: campos correctos | 400 | 95% | 100% |
+| Facturas: 100% correctas | 40 | 90% | 100% |
 | RAG: página correcta entre los 5 fragmentos (Hit@5) | 25 | 90% | 100% (no depende del modelo) |
-| RAG: cita y dato correctos | 25 | 85% | pendiente |
-| RAG: reconoce que no lo encuentra | 5 | 80% | pendiente |
+| RAG: cita y dato correctos | 25 | 90% | 100% |
+| RAG: reconoce que no lo encuentra | 5 | 80% | 100% |
+
+Resultados del 1 de enero de 2027. Son datos ficticios y documentos bien estructurados: con facturas y documentos reales, los porcentajes serían más bajos.
+
+**Un fallo que encontró la evaluación.** En la primera ejecución solo 6 de las 40 facturas salieron perfectas: los importes eran correctos, pero fallaban las fechas, y ninguna comprobación lo detectaba. Ahora el LLM copia la fecha tal como está escrita, Python la convierte y comprueba que aparece en el PDF. Con ese cambio, las 40 son correctas.
 
 ```bash
 docker compose exec api python -m evals.run_evals              # todo, unas 105 llamadas al LLM
