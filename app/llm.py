@@ -58,7 +58,7 @@ class Modelo(BaseModel):
         if self.proveedor == "ollama":
             return "ollama"  # el cliente la exige, pero Ollama la ignora
         secreto = getattr(get_settings(), f"{self.proveedor}_api_key")
-        return secreto.get_secret_value() if secreto else None
+        return (secreto.get_secret_value().strip() or None) if secreto else None
 
 
 @lru_cache
@@ -225,7 +225,11 @@ def _explicar(error: Exception) -> ErrorLLM:
             f"{nombre} ha llegado a su límite de uso. Espera un poco o elige otro modelo.", 429
         )
     if codigo in (401, 403) or "api key" in texto.lower():
-        return ErrorLLM(f"{nombre} ha rechazado la clave. Revísala en el archivo .env.")
+        variable = f"{modelo_actual().proveedor.upper()}_API_KEY"
+        return ErrorLLM(
+            f"{nombre} ha rechazado la clave. Revisa {variable} en el archivo .env o, si usas "
+            "Codespaces, en sus secrets."
+        )
     if isinstance(error, openai.APIConnectionError | anthropic.APIConnectionError):
         return ErrorLLM(f"No se puede conectar con {nombre}.")
     return ErrorLLM(f"{nombre} ha devuelto un error ({codigo or type(error).__name__}).")

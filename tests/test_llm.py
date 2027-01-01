@@ -51,6 +51,13 @@ def test_errores_de_configuracion(claves):
         buscar_modelo("gpt-6-luna")
 
 
+def test_la_clave_ignora_espacios(claves):
+    claves(gemini=" abc\n")
+    assert buscar_modelo().clave == "abc"
+    claves(gemini="  ")
+    assert ids() == []
+
+
 def test_coste(claves):
     claves(gemini="x", anthropic="y")
     assert calcular_coste(1000, 1000, buscar_modelo("gemini-3.5-flash-lite")) == 0
