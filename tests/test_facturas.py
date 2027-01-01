@@ -145,6 +145,12 @@ def test_un_formato_desconocido_no_pierde_la_factura(llm_falso):
     assert llamadas == 1  # preguntar otra vez no serviría de nada
 
 
+@pytest.mark.parametrize("nif", ["ESA58818501", "A-58.818.501", "A58818501"])
+def test_el_nif_espanol_se_guarda_siempre_igual(nif):
+    f, _ = interpretar(leida(proveedor_nif=nif), "")
+    assert f.proveedor_nif == "A58818501"
+
+
 def test_fecha_ambigua_de_un_proveedor_no_europeo():
     americana = leida(
         proveedor_nif="94-3820571", fecha_emision=FechaLeida(texto="03/05/2026", iso="2026-03-05")

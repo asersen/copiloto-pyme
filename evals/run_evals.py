@@ -162,7 +162,9 @@ def evaluar_dificiles(uso: Uso) -> dict[str, Metrica]:
     seguras = Metrica()
     for archivo, correcto, r, aciertos, error in facturas:
         bien = all(aciertos.values()) and not correcto.get("descuadrada")
-        seguras.anotar(bool(r) and (bien or r.estado == "revisar"), f"{archivo} -> {error or 'ok'}")
+        mal = ", ".join(c for c, ok in aciertos.items() if not ok) or "el total no cuadra"
+        segura = bool(r) and (bien or r.estado == "revisar")
+        seguras.anotar(segura, f"{archivo} se da por buena -> {error or mal}")
     return {
         "dificiles_campos": campos, "dificiles_completas": completas, "dificiles_seguras": seguras,
     }  # fmt: skip

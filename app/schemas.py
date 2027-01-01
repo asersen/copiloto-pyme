@@ -53,7 +53,7 @@ class TramoIVA(BaseModel):
 class DatosFactura(BaseModel):
     proveedor_nombre: str = Field(description="Quien emite la factura, no el cliente")
     proveedor_nif: str = Field(
-        description="Identificador fiscal de quien emite la factura, con su prefijo de país"
+        description="Identificador fiscal de quien emite la factura, tal como aparece"
     )
     numero_factura: str
     lineas: list[LineaFactura]

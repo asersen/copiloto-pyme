@@ -15,7 +15,7 @@ from app.agent.prompts import PROMPT_FACTURA, prompt_reintento_factura
 from app.config import DIR_FACTURAS
 from app.fechas import posibles_fechas
 from app.llm import RespuestaNoValida, pedir_estructurado
-from app.nif import nif_europeo_valido
+from app.nif import nif_europeo_valido, nif_valido, normalizar_nif
 from app.schemas import Comprobacion, Factura, FacturaLeida, FechaLeida, ResultadoFactura
 
 TOLERANCIA = Decimal("0.01")
@@ -90,6 +90,8 @@ def interpretar(leida: FacturaLeida, texto: str) -> tuple[Factura, list[Comproba
         leida.fecha_vencimiento, "Fecha de vencimiento", texto, europea
     )
     datos = leida.model_dump(exclude={"fecha_emision", "fecha_vencimiento"})
+    if nif_valido(leida.proveedor_nif):  # ES-B17.482.050 y B17482050 son el mismo NIF
+        datos["proveedor_nif"] = normalizar_nif(leida.proveedor_nif)
     factura = Factura(**datos, fecha_emision=emision, fecha_vencimiento=vencimiento)
     return factura, [comprobacion_emision, comprobacion_vencimiento, *comprobar(factura)]
 
