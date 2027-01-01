@@ -6,17 +6,11 @@ on:
   workflow_dispatch:
     inputs:
       modelo:
-        description: Modelo (tiene que existir el secret de su proveedor)
-        type: choice
+        description: Uno o varios modelos de app/modelos.yaml, separados por espacios
         default: gemini-3.5-flash-lite
-        options:
-          - gemini-3.5-flash-lite
-          - openai/gpt-oss-120b
-          - claude-haiku-5-5
-          - gpt-6-luna
       partes:
         description: Partes que se evalúan, separadas por espacios
-        default: sql facturas rag
+        default: sql facturas dificiles rag
 
 permissions:
   contents: read
@@ -47,7 +41,7 @@ jobs:
       FECHA_REFERENCIA: "2026-12-28"
       HF_HOME: ${{ github.workspace }}/.modelos
       MODELO: ${{ inputs.modelo || 'gemini-3.5-flash-lite' }}
-      PARTES: ${{ inputs.partes || 'sql facturas rag' }}
+      PARTES: ${{ inputs.partes || 'sql facturas dificiles rag' }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -60,8 +54,8 @@ jobs:
           path: .modelos
           key: modelos-e5-small
       - run: pip install -e .
-      - name: Comprobar que el modelo tiene su clave en los secrets
-        run: python -c "import os; from app.llm import buscar_modelo; buscar_modelo(os.environ['MODELO'])"
+      - name: Comprobar que cada modelo tiene su clave en los secrets
+        run: python -c "import os; from app.llm import buscar_modelo; [buscar_modelo(m) for m in os.environ['MODELO'].split()]"
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
@@ -72,7 +66,7 @@ jobs:
       - run: psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f db/init.sql
       - run: python -m data.seed.generate --pdf --db
       - run: python -m app.tools.rag_tool index
-      - run: python -m evals.run_evals --modelo "$MODELO" --solo $PARTES
+      - run: python -m evals.run_evals --modelo $MODELO --solo $PARTES
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}

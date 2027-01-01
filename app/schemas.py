@@ -4,17 +4,12 @@ from datetime import date
 from decimal import Decimal
 from typing import Annotated, Any, Literal
 
-from pydantic import BaseModel, BeforeValidator, Field, PlainSerializer, WithJsonSchema
-
-from app.fechas import convertir_fecha
+from pydantic import BaseModel, Field, PlainSerializer, WithJsonSchema
 
 # Decimal en Python (para que las sumas sean exactas) y un simple número en JSON.
 Importe = Annotated[
     Decimal, WithJsonSchema({"type": "number"}), PlainSerializer(float, when_used="json")
 ]
-
-# El LLM copia la fecha como texto y la convierte Python.
-Fecha = Annotated[date, BeforeValidator(convertir_fecha), WithJsonSchema({"type": "string"})]
 
 
 # --- Funcionalidad 1: SQL -------------------------------------------------------------
@@ -55,14 +50,12 @@ class TramoIVA(BaseModel):
     cuota: Importe
 
 
-class Factura(BaseModel):
+class DatosFactura(BaseModel):
     proveedor_nombre: str = Field(description="Quien emite la factura, no el cliente")
-    proveedor_nif: str = Field(description="NIF o CIF de quien emite la factura")
-    numero_factura: str
-    fecha_emision: Fecha = Field(description="Copiada tal como aparece, sin cambiar el formato")
-    fecha_vencimiento: Annotated[Fecha | None, BeforeValidator(convertir_fecha)] = Field(
-        description="Copiada tal como aparece; null si la factura no la indica"
+    proveedor_nif: str = Field(
+        description="Identificador fiscal de quien emite la factura, con su prefijo de país"
     )
+    numero_factura: str
     lineas: list[LineaFactura]
     desglose_iva: list[TramoIVA] = Field(description="Un elemento por cada tipo de IVA")
     base_imponible: Importe = Field(description="Suma de todas las bases")
@@ -70,10 +63,33 @@ class Factura(BaseModel):
     total: Importe
 
 
+class FechaLeida(BaseModel):
+    """El texto permite comprobar la fecha en código; la versión ISO sirve en cualquier idioma."""
+
+    texto: str = Field(description="La fecha copiada literalmente de la factura")
+    iso: str = Field(description="La misma fecha en formato AAAA-MM-DD")
+
+
+class FacturaLeida(DatosFactura):
+    """Lo que devuelve el LLM."""
+
+    fecha_emision: FechaLeida
+    fecha_vencimiento: FechaLeida | None = Field(description="null si la factura no la indica")
+
+
+class Factura(DatosFactura):
+    """Lo que devuelve la API, con las fechas ya interpretadas."""
+
+    fecha_emision: date | None
+    fecha_vencimiento: date | None
+
+
 class Comprobacion(BaseModel):
     nombre: str
     ok: bool
     detalle: str
+    # Un dato ambiguo no mejora preguntando otra vez al LLM: lo tiene que mirar una persona.
+    reintentar: bool = Field(default=True, exclude=True)
 
 
 class ResultadoFactura(BaseModel):

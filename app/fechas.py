@@ -1,43 +1,70 @@
-"""Lectura de fechas en los formatos habituales de las facturas españolas."""
+"""Lectura de fechas de facturas en español, catalán, inglés, francés y alemán."""
 
 import re
+import unicodedata
 from datetime import date
 
-MESES = [
-    "enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre",
-    "octubre", "noviembre", "diciembre",
-]  # fmt: skip
-PATRON = re.compile(
-    r"(?<!\d)(?:"
-    r"(?P<a1>\d{4})-(?P<m1>\d{2})-(?P<d1>\d{2})"  # 2026-04-20
-    r"|(?P<d2>\d{1,2})(?P<sep>[/.-])(?P<m2>\d{1,2})(?P=sep)(?P<a2>\d{4}|\d{2})"  # 20/04/26
-    rf"|(?P<d3>\d{{1,2}})\s+de\s+(?P<m3>{'|'.join(MESES)})\s+(?:de|del)\s+(?P<a3>\d{{4}})"
-    r")(?!\d)",
-    re.IGNORECASE,
+NOMBRES_MES = [
+    "enero gener january janvier januar",
+    "febrero febrer february fevrier februar",
+    "marzo marc march mars marz",
+    "abril april avril",
+    "mayo maig may mai",
+    "junio juny june juin juni",
+    "julio juliol july juillet juli",
+    "agosto agost august aout",
+    "septiembre setembre september septembre",
+    "octubre october octobre oktober",
+    "noviembre novembre november",
+    "diciembre desembre december decembre dezember",
+]
+NUMERICA = re.compile(r"(?<!\d)(\d{1,2})([/.-])(\d{1,2})\2(\d{4}|\d{2})(?!\d)")
+ISO = re.compile(r"(?<!\d)(\d{4})([-/])(\d{1,2})\2(\d{1,2})(?!\d)")
+DIA_MES = re.compile(
+    r"(?<!\d)(\d{1,2})(?:\.|st|nd|rd|th|er)?[\s-]*(?:de\s+|d['’]\s*)?([a-z]{3,})"
+    r"\.?[\s,-]+(?:del?\s+)?(\d{4})(?!\d)"
 )
+MES_DIA = re.compile(r"\b([a-z]{3,})\.?\s+(\d{1,2})(?:st|nd|rd|th)?,?\s+(\d{4})(?!\d)")
 
 
-def buscar_fechas(texto: str) -> list[date]:
-    """Todas las fechas de un texto. En las numéricas, el día va antes que el mes."""
-    fechas = []
-    for c in PATRON.finditer(texto):
-        dia = int(c["d1"] or c["d2"] or c["d3"])
-        mes = MESES.index(c["m3"].lower()) + 1 if c["m3"] else int(c["m1"] or c["m2"])
-        anio = int(c["a1"] or c["a2"] or c["a3"])
-        try:
-            fechas.append(date(anio + 2000 if anio < 100 else anio, mes, dia))
-        except ValueError:  # 45/13/2026 no es una fecha
-            continue
-    return fechas
+def _sin_acentos(texto: str) -> str:
+    return unicodedata.normalize("NFKD", texto.lower()).encode("ascii", "ignore").decode()
 
 
-def convertir_fecha(valor):
-    """Convierte en `date` el texto que copia el LLM. Un texto vacío es que no hay fecha."""
-    if not isinstance(valor, str):
-        return valor
-    if not valor.strip():
+def _mes(palabra: str) -> int | None:
+    """Número de mes de un nombre completo o abreviado ('mar', 'febr', 'August')."""
+    for prefijo in (False, True):
+        meses = {
+            i
+            for i, nombres in enumerate(NOMBRES_MES, 1)
+            for n in nombres.split()
+            if n == palabra or (prefijo and n.startswith(palabra))
+        }
+        if len(meses) == 1:
+            return meses.pop()
+    return None
+
+
+def _fecha(anio: str, mes: int | None, dia: str) -> date | None:
+    try:
+        return date(int(anio) + (2000 if len(anio) == 2 else 0), mes or 0, int(dia))
+    except ValueError:  # 45/13/2026 no es una fecha
         return None
-    fechas = buscar_fechas(valor)
-    if len(fechas) != 1:
-        raise ValueError(f"No se entiende la fecha {valor!r}")
-    return fechas[0]
+
+
+def posibles_fechas(texto: str, dia_primero: bool = True) -> set[date]:
+    """Fechas que puede significar un texto como '05/03/26' o '5. März 2026'.
+
+    Devuelve dos si es ambiguo: sin `dia_primero`, 03/05/2026 puede ser 3 de mayo o 5 de marzo.
+    """
+    texto = _sin_acentos(texto.replace("’", "'"))
+    fechas = {_fecha(a, int(m), d) for a, _, m, d in ISO.findall(texto)}
+    fechas |= {_fecha(a, _mes(m), d) for d, m, a in DIA_MES.findall(texto)}
+    fechas |= {_fecha(a, _mes(m), d) for m, d, a in MES_DIA.findall(texto)}
+    for primero, _, segundo, anio in NUMERICA.findall(texto):
+        europea, americana = (
+            _fecha(anio, int(segundo), primero),
+            _fecha(anio, int(primero), segundo),
+        )
+        fechas |= {europea or americana} if dia_primero else {europea, americana}
+    return fechas - {None}

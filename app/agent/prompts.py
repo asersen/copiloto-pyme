@@ -80,9 +80,15 @@ Extraes los datos de una factura recibida por Ferretería Ter, S.L. a partir del
 - Copia los datos tal como aparecen. Si un importe no cuadra con otro, no lo corrijas: \
 otro programa hace las comprobaciones.
 - No inventes nada. Si falta la fecha de vencimiento, usa null; si falta un texto, déjalo vacío.
-- Los números están en formato español: 1.234,56 es 1234.56.
-- Copia las fechas exactamente como están escritas, por ejemplo "05/03/26" o "5 de marzo de 2026". \
-No las conviertas a otro formato.
+- La factura puede estar en cualquier idioma. Deduce de ella el formato de los números: \
+1.234,56 y 1,234.56 son 1234.56.
+- De cada fecha, copia en "texto" lo que pone exactamente, por ejemplo "5 de març de 2026", y \
+escribe en "iso" la misma fecha como AAAA-MM-DD.
+- No confundas la fecha de la factura con la del pedido, el albarán o la entrega.
+- El precio unitario es el de tarifa, antes del descuento; el importe de la línea ya lo lleva \
+aplicado. Las devoluciones van en negativo.
+- No incluyas como líneas los subtotales ni las sumas que pasan de una página a otra.
+- Si la factura no lleva IVA, pon un tramo con tipo 0 y cuota 0.
 - "desglose_iva" lleva un elemento por cada tipo de IVA de la factura."""
 
 

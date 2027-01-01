@@ -5,6 +5,7 @@ creíble pero incorrecto, y una suma se verifica gratis y siempre da el mismo re
 """
 
 import io
+from datetime import date
 from decimal import ROUND_HALF_UP, Decimal
 from pathlib import Path
 
@@ -12,10 +13,10 @@ import pdfplumber
 
 from app.agent.prompts import PROMPT_FACTURA, prompt_reintento_factura
 from app.config import DIR_FACTURAS
-from app.fechas import buscar_fechas
+from app.fechas import posibles_fechas
 from app.llm import RespuestaNoValida, pedir_estructurado
-from app.nif import nif_valido
-from app.schemas import Comprobacion, Factura, ResultadoFactura
+from app.nif import nif_europeo_valido
+from app.schemas import Comprobacion, Factura, FacturaLeida, FechaLeida, ResultadoFactura
 
 TOLERANCIA = Decimal("0.01")
 MAX_PAGINAS = 20
@@ -42,11 +43,59 @@ def _iguales(a: Decimal, b: Decimal) -> bool:
     return abs(a - b) <= TOLERANCIA
 
 
-def comprobar(f: Factura, texto: str) -> list[Comprobacion]:
-    """Validaciones de negocio. `texto` es el del PDF, para contrastar las fechas."""
-    en_el_pdf = set(buscar_fechas(texto))
-    fechas = [d for d in (f.fecha_emision, f.fecha_vencimiento) if d]
-    sin_origen = [str(d) for d in fechas if d not in en_el_pdf]
+def _plano(texto: str) -> str:
+    return " ".join(texto.split()).lower()
+
+
+def interpretar_fecha(
+    leida: FechaLeida | None, nombre: str, texto: str, dia_primero: bool
+) -> tuple[date | None, Comprobacion]:
+    """Obtiene la fecha en Python a partir del texto copiado, y avisa si no es segura.
+
+    La versión ISO del LLM solo se usa si Python no entiende el texto o si es ambiguo.
+    """
+
+    def resultado(fecha, detalle, ok=False, reintentar=False):
+        return fecha, Comprobacion(nombre=nombre, ok=ok, detalle=detalle, reintentar=reintentar)
+
+    if leida is None or not (leida.texto.strip() or leida.iso.strip()):
+        return resultado(None, "no indicada", ok=True)
+    try:
+        del_llm = date.fromisoformat(leida.iso.strip())
+    except ValueError:
+        del_llm = None
+    posibles = posibles_fechas(leida.texto, dia_primero)
+    fecha = posibles.copy().pop() if len(posibles) == 1 else del_llm
+
+    if not leida.texto.strip() or _plano(leida.texto) not in _plano(texto):
+        return resultado(fecha, f"«{leida.texto}» no aparece en el PDF", reintentar=True)
+    if len(posibles) == 1:
+        return resultado(fecha, f"«{leida.texto}» es {fecha}", ok=True)
+    if posibles:
+        opciones = " o ".join(map(str, sorted(posibles)))
+        return resultado(fecha, f"«{leida.texto}» es ambigua: {opciones}")
+    return resultado(fecha, f"«{leida.texto}» tiene un formato desconocido")
+
+
+def interpretar(leida: FacturaLeida, texto: str) -> tuple[Factura, list[Comprobacion]]:
+    """Convierte lo que ha leído el LLM en una factura con sus comprobaciones."""
+    # En Europa el día va antes que el mes. Si no se sabe de dónde es, 03/05/2026 es ambigua.
+    europea = nif_europeo_valido(leida.proveedor_nif)
+    emision, comprobacion_emision = interpretar_fecha(
+        leida.fecha_emision, "Fecha de emisión", texto, europea
+    )
+    if emision is None:
+        comprobacion_emision.ok = False
+    vencimiento, comprobacion_vencimiento = interpretar_fecha(
+        leida.fecha_vencimiento, "Fecha de vencimiento", texto, europea
+    )
+    datos = leida.model_dump(exclude={"fecha_emision", "fecha_vencimiento"})
+    factura = Factura(**datos, fecha_emision=emision, fecha_vencimiento=vencimiento)
+    return factura, [comprobacion_emision, comprobacion_vencimiento, *comprobar(factura)]
+
+
+def comprobar(f: Factura) -> list[Comprobacion]:
+    """Las cinco validaciones de negocio."""
     suma_lineas = sum((x.importe for x in f.lineas), Decimal(0))
     suma_bases = sum((t.base for t in f.desglose_iva), Decimal(0))
     suma_cuotas = sum((t.cuota for t in f.desglose_iva), Decimal(0))
@@ -64,11 +113,15 @@ def comprobar(f: Factura, texto: str) -> list[Comprobacion]:
     detalle_iva = "; ".join(cuotas_mal) or (
         f"bases {suma_bases} de {f.base_imponible}, cuotas {suma_cuotas} de {f.cuota_iva}"
     )
-    vencimiento_ok = f.fecha_vencimiento is None or f.fecha_vencimiento >= f.fecha_emision
+    vencimiento_ok = (
+        f.fecha_vencimiento is None
+        or f.fecha_emision is None
+        or f.fecha_vencimiento >= f.fecha_emision
+    )
     return [
         Comprobacion(
             nombre="NIF del proveedor",
-            ok=nif_valido(f.proveedor_nif),
+            ok=nif_europeo_valido(f.proveedor_nif),
             detalle=f.proveedor_nif or "no aparece",
         ),
         Comprobacion(
@@ -81,13 +134,6 @@ def comprobar(f: Factura, texto: str) -> list[Comprobacion]:
             nombre="Base más IVA es igual al total",
             ok=_iguales(f.base_imponible + f.cuota_iva, f.total),
             detalle=f"{f.base_imponible} + {f.cuota_iva}, total {f.total}",
-        ),
-        Comprobacion(
-            nombre="Las fechas aparecen en el PDF",
-            ok=not sin_origen,
-            detalle=f"no aparece {', '.join(sin_origen)}"
-            if sin_origen
-            else ", ".join(map(str, fechas)),
         ),
         Comprobacion(
             nombre="El vencimiento no es anterior a la emisión",
@@ -108,12 +154,12 @@ def extraer_factura(pdf: bytes) -> ResultadoFactura:
     resultado = ResultadoFactura(estado="revisar")
     for intento in range(1, MAX_INTENTOS + 1):
         try:
-            factura = pedir_estructurado(Factura, mensajes)
+            leida = pedir_estructurado(FacturaLeida, mensajes)
         except RespuestaNoValida as e:
             resultado.intentos = intento
             resultado.errores = resultado.errores or [str(e)]
             continue
-        comprobaciones = comprobar(factura, texto)
+        factura, comprobaciones = interpretar(leida, texto)
         errores = [f"{c.nombre}: {c.detalle}" for c in comprobaciones if not c.ok]
         resultado = ResultadoFactura(
             estado="revisar" if errores else "ok",
@@ -122,11 +168,14 @@ def extraer_factura(pdf: bytes) -> ResultadoFactura:
             errores=errores,
             intentos=intento,
         )
-        if not errores:
+        corregibles = [
+            f"{c.nombre}: {c.detalle}" for c in comprobaciones if not c.ok and c.reintentar
+        ]
+        if not corregibles:
             break
         mensajes += [
-            ("ai", factura.model_dump_json()),
-            ("human", prompt_reintento_factura(errores)),
+            ("ai", leida.model_dump_json()),
+            ("human", prompt_reintento_factura(corregibles)),
         ]
     return resultado
 

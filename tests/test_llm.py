@@ -33,7 +33,9 @@ def ids() -> list[str]:
 
 def test_solo_aparecen_los_modelos_con_clave(claves):
     claves(anthropic="x", gemini="y")
-    assert ids() == ["gemini-3.5-flash-lite", "claude-haiku-5-5"]  # primero el gratuito
+    assert ids()[0] == "gemini-3.5-flash-lite"  # primero el gratuito
+    assert "claude-haiku-5-5" in ids()
+    assert "gpt-6-luna" not in ids()
     claves(anthropic="x", gemini="y", modelo="claude-haiku-5-5")
     assert ids()[0] == "claude-haiku-5-5"
     claves(ollama="qwen3")

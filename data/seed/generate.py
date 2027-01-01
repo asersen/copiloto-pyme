@@ -7,9 +7,10 @@ python -m data.seed.generate --db --si-vacia  # carga solo si no hay datos
 
 import argparse
 
-from app.config import DIR_DOCUMENTOS, DIR_FACTURAS
+from app.config import DIR_DIFICILES, DIR_DOCUMENTOS, DIR_FACTURAS
 from app.db import conectar
 from data.seed.documentos_pdf import generar_documentos
+from data.seed.facturas_dificiles import generar_dificiles
 from data.seed.facturas_pdf import generar_facturas
 from data.seed.negocio import generar_negocio
 
@@ -41,6 +42,7 @@ def main() -> None:
         parser.error("indica --pdf, --db o ambos")
     if args.pdf:
         print(f"{generar_facturas(DIR_FACTURAS)} facturas en {DIR_FACTURAS}")
+        print(f"{generar_dificiles(DIR_DIFICILES)} facturas difíciles en {DIR_DIFICILES}")
         print(f"{generar_documentos(DIR_DOCUMENTOS)} documentos en {DIR_DOCUMENTOS}")
     if args.db:
         cargar_base_datos(args.si_vacia)

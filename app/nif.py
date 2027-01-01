@@ -1,4 +1,4 @@
-"""Validación de NIF españoles (DNI, NIE y CIF) con su carácter de control."""
+"""Validación de NIF españoles, con su carácter de control, y formato de los NIF-IVA europeos."""
 
 import re
 
@@ -35,3 +35,14 @@ def nif_valido(nif: str) -> bool:
             return nif[-1] == str(digito)
         return nif[-1] in (str(digito), LETRAS_CIF[digito])
     return False
+
+
+# De los extranjeros solo se comprueba el formato, no el carácter de control.
+NIF_IVA_EUROPEO = re.compile(
+    r"FR[0-9A-Z]{2}\d{9}|DE\d{9}|IE\d{7}[A-Z]{1,2}|IT\d{11}|PT\d{9}|BE[01]\d{9}"
+    r"|NL\d{9}B\d{2}|ATU\d{8}|GB\d{9}"
+)
+
+
+def nif_europeo_valido(nif: str) -> bool:
+    return nif_valido(nif) or NIF_IVA_EUROPEO.fullmatch(normalizar_nif(nif)) is not None

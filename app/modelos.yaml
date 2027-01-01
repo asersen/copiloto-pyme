@@ -11,6 +11,12 @@
   gratis: true
   por_minuto: 10
 
+- id: gemini-3.8-flash
+  nombre: Gemini 3.8 Flash
+  proveedor: gemini
+  gratis: true
+  por_minuto: 5  # y solo unas 20 llamadas al día
+
 - id: openai/gpt-oss-120b
   nombre: GPT-OSS 120B (Groq)
   proveedor: groq
@@ -22,6 +28,12 @@
   proveedor: anthropic
   precio_entrada: 0.10
   precio_salida: 0.50
+
+- id: claude-sonnet-5-6
+  nombre: Claude Sonnet 5.6
+  proveedor: anthropic
+  precio_entrada: 2
+  precio_salida: 10
 
 - id: gpt-6-luna
   nombre: GPT-6 Luna

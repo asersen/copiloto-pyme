@@ -225,6 +225,11 @@ def generar_facturas(destino: Path) -> int:
         for linea in factura["lineas"]:
             del linea["iva"]  # solo se usa para pintar la plantilla
         esperado[nombre] = factura
+    guardar_esperado(esperado, destino)
+    return N_FACTURAS
+
+
+def guardar_esperado(esperado: dict, destino: Path) -> None:
     (destino / "expected.json").write_text(
         json.dumps(
             esperado, ensure_ascii=False, indent=2,
@@ -232,4 +237,3 @@ def generar_facturas(destino: Path) -> int:
         ) + "\n",
         encoding="utf-8",
     )  # fmt: skip
-    return N_FACTURAS

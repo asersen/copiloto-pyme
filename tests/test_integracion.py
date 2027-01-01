@@ -103,7 +103,7 @@ def test_api_de_principio_a_fin(llm_falso):
         assert len(api.get("/documentos").json()) == 6
         assert api.post("/documentos/indexar").json()["documentos"] == 6
 
-        assert [m["id"] for m in api.get("/modelos").json()] == ["claude-haiku-5-5"]
+        assert api.get("/modelos").json()[0]["id"] == "claude-haiku-5-5"
         sin_clave = api.post("/chat", json={"pregunta": "Hola", "modelo": "gpt-6-luna"})
         assert sin_clave.status_code == 422
         assert "no tiene clave" in sin_clave.json()["detail"]

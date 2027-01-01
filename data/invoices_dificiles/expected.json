@@ -1,0 +1,629 @@
+{
+  "dificil_01_ca.pdf": {
+    "proveedor_nombre": "Subministraments Puigverd, S.L.",
+    "proveedor_nif": "B17482050",
+    "numero_factura": "2026-0318",
+    "fecha_emision": "2026-03-05",
+    "fecha_vencimiento": "2026-04-04",
+    "lineas": [
+      {
+        "descripcion": "Cargols inoxidables 6x40",
+        "cantidad": 25,
+        "precio_unitario": 8.4,
+        "importe": 210.0
+      },
+      {
+        "descripcion": "Cola de fuster 5 kg",
+        "cantidad": 12,
+        "precio_unitario": 31.75,
+        "importe": 381.0
+      },
+      {
+        "descripcion": "Aigua per a l’oficina",
+        "cantidad": 6,
+        "precio_unitario": 5.2,
+        "importe": 31.2
+      }
+    ],
+    "desglose_iva": [
+      {
+        "tipo": 10,
+        "base": 31.2,
+        "cuota": 3.12
+      },
+      {
+        "tipo": 21,
+        "base": 591.0,
+        "cuota": 124.11
+      }
+    ],
+    "base_imponible": 622.2,
+    "cuota_iva": 127.23,
+    "total": 749.43,
+    "descuadrada": false
+  },
+  "dificil_02_ca.pdf": {
+    "proveedor_nombre": "Eines del Ter, S.A.",
+    "proveedor_nif": "A17093451",
+    "numero_factura": "FC/26/0077",
+    "fecha_emision": "2026-01-12",
+    "fecha_vencimiento": "2026-02-11",
+    "lineas": [
+      {
+        "descripcion": "Serra circular 1400 W",
+        "cantidad": 9,
+        "precio_unitario": 129.9,
+        "importe": 1169.1
+      },
+      {
+        "descripcion": "Disc de diamant",
+        "cantidad": 30,
+        "precio_unitario": 17.35,
+        "importe": 520.5
+      }
+    ],
+    "desglose_iva": [
+      {
+        "tipo": 21,
+        "base": 1689.6,
+        "cuota": 354.82
+      }
+    ],
+    "base_imponible": 1689.6,
+    "cuota_iva": 354.82,
+    "total": 2044.42,
+    "descuadrada": false
+  },
+  "dificil_03_en.pdf": {
+    "proveedor_nombre": "Liffey Tools Ltd",
+    "proveedor_nif": "IE6388047V",
+    "numero_factura": "INV-20417",
+    "fecha_emision": "2026-03-05",
+    "fecha_vencimiento": "2026-04-04",
+    "lineas": [
+      {
+        "descripcion": "Cordless drill 18 V",
+        "cantidad": 14,
+        "precio_unitario": 96.5,
+        "importe": 1351.0
+      },
+      {
+        "descripcion": "Hex key set",
+        "cantidad": 40,
+        "precio_unitario": 11.25,
+        "importe": 450.0
+      }
+    ],
+    "desglose_iva": [
+      {
+        "tipo": 0,
+        "base": 1801.0,
+        "cuota": 0.0
+      }
+    ],
+    "base_imponible": 1801.0,
+    "cuota_iva": 0.0,
+    "total": 1801.0,
+    "descuadrada": false
+  },
+  "dificil_04_en.pdf": {
+    "proveedor_nombre": "Shannon Fixings DAC",
+    "proveedor_nif": "IE9514236K",
+    "numero_factura": "SF-0093",
+    "fecha_emision": "2026-11-09",
+    "fecha_vencimiento": null,
+    "lineas": [
+      {
+        "descripcion": "Stainless anchor bolts",
+        "cantidad": 250,
+        "precio_unitario": 4.18,
+        "importe": 1045.0
+      },
+      {
+        "descripcion": "Torque wrench",
+        "cantidad": 3,
+        "precio_unitario": 148.0,
+        "importe": 444.0
+      }
+    ],
+    "desglose_iva": [
+      {
+        "tipo": 0,
+        "base": 1489.0,
+        "cuota": 0.0
+      }
+    ],
+    "base_imponible": 1489.0,
+    "cuota_iva": 0.0,
+    "total": 1489.0,
+    "descuadrada": false
+  },
+  "dificil_05_en.pdf": {
+    "proveedor_nombre": "Redwood Hardware Inc.",
+    "proveedor_nif": "94-3820571",
+    "numero_factura": "10-88213",
+    "fecha_emision": "2026-03-05",
+    "fecha_vencimiento": "2026-04-04",
+    "lineas": [
+      {
+        "descripcion": "Impact driver bits (pack)",
+        "cantidad": 60,
+        "precio_unitario": 13.99,
+        "importe": 839.4
+      },
+      {
+        "descripcion": "Work light LED",
+        "cantidad": 8,
+        "precio_unitario": 54.3,
+        "importe": 434.4
+      }
+    ],
+    "desglose_iva": [
+      {
+        "tipo": 0,
+        "base": 1273.8,
+        "cuota": 0.0
+      }
+    ],
+    "base_imponible": 1273.8,
+    "cuota_iva": 0.0,
+    "total": 1273.8,
+    "descuadrada": false
+  },
+  "dificil_06_fr.pdf": {
+    "proveedor_nombre": "Quincaillerie Morvan SARL",
+    "proveedor_nif": "FR40512874036",
+    "numero_factura": "FA-2026-512",
+    "fecha_emision": "2026-07-17",
+    "fecha_vencimiento": "2026-08-16",
+    "lineas": [
+      {
+        "descripcion": "Perceuse à percussion",
+        "cantidad": 11,
+        "precio_unitario": 118.6,
+        "importe": 1304.6
+      },
+      {
+        "descripcion": "Mètre ruban 8 m",
+        "cantidad": 45,
+        "precio_unitario": 7.9,
+        "importe": 355.5
+      }
+    ],
+    "desglose_iva": [
+      {
+        "tipo": 0,
+        "base": 1660.1,
+        "cuota": 0.0
+      }
+    ],
+    "base_imponible": 1660.1,
+    "cuota_iva": 0.0,
+    "total": 1660.1,
+    "descuadrada": false
+  },
+  "dificil_07_fr.pdf": {
+    "proveedor_nombre": "Outillage Garonne SAS",
+    "proveedor_nif": "FR83404833048",
+    "numero_factura": "2026/09/118",
+    "fecha_emision": "2026-09-08",
+    "fecha_vencimiento": "2026-10-08",
+    "lineas": [
+      {
+        "descripcion": "Cadenas laiton 50 mm",
+        "cantidad": 80,
+        "precio_unitario": 12.45,
+        "importe": 996.0
+      },
+      {
+        "descripcion": "Gants de travail",
+        "cantidad": 120,
+        "precio_unitario": 3.35,
+        "importe": 402.0
+      }
+    ],
+    "desglose_iva": [
+      {
+        "tipo": 0,
+        "base": 1398.0,
+        "cuota": 0.0
+      }
+    ],
+    "base_imponible": 1398.0,
+    "cuota_iva": 0.0,
+    "total": 1398.0,
+    "descuadrada": false
+  },
+  "dificil_08_de.pdf": {
+    "proveedor_nombre": "Werkzeughandel Brandt GmbH",
+    "proveedor_nif": "DE298471163",
+    "numero_factura": "RE-4471",
+    "fecha_emision": "2026-03-05",
+    "fecha_vencimiento": "2026-04-04",
+    "lineas": [
+      {
+        "descripcion": "Winkelschleifer 125 mm",
+        "cantidad": 16,
+        "precio_unitario": 84.9,
+        "importe": 1358.4
+      },
+      {
+        "descripcion": "Schraubendreher-Satz",
+        "cantidad": 22,
+        "precio_unitario": 27.15,
+        "importe": 597.3
+      }
+    ],
+    "desglose_iva": [
+      {
+        "tipo": 0,
+        "base": 1955.7,
+        "cuota": 0.0
+      }
+    ],
+    "base_imponible": 1955.7,
+    "cuota_iva": 0.0,
+    "total": 1955.7,
+    "descuadrada": false
+  },
+  "dificil_09_de.pdf": {
+    "proveedor_nombre": "Eisenwaren Lindner KG",
+    "proveedor_nif": "DE811904752",
+    "numero_factura": "26-10-0032",
+    "fecha_emision": "2026-10-05",
+    "fecha_vencimiento": "2026-11-04",
+    "lineas": [
+      {
+        "descripcion": "Dübel 8 mm (Karton)",
+        "cantidad": 35,
+        "precio_unitario": 19.8,
+        "importe": 693.0
+      },
+      {
+        "descripcion": "Leiter Aluminium",
+        "cantidad": 6,
+        "precio_unitario": 173.25,
+        "importe": 1039.5
+      }
+    ],
+    "desglose_iva": [
+      {
+        "tipo": 0,
+        "base": 1732.5,
+        "cuota": 0.0
+      }
+    ],
+    "base_imponible": 1732.5,
+    "cuota_iva": 0.0,
+    "total": 1732.5,
+    "descuadrada": false
+  },
+  "dificil_10_es.pdf": {
+    "proveedor_nombre": "Comercial Roca Alta, S.L.",
+    "proveedor_nif": "B25174301",
+    "numero_factura": "A/2026/1187",
+    "fecha_emision": "2026-09-03",
+    "fecha_vencimiento": "2026-11-02",
+    "lineas": [
+      {
+        "descripcion": "Taladro percutor 850 W",
+        "cantidad": 10,
+        "precio_unitario": 112.0,
+        "importe": 952.0
+      },
+      {
+        "descripcion": "Brocas surtidas",
+        "cantidad": 40,
+        "precio_unitario": 9.6,
+        "importe": 364.8
+      },
+      {
+        "descripcion": "Devolución: lijadora orbital",
+        "cantidad": -2,
+        "precio_unitario": 74.5,
+        "importe": -149.0
+      },
+      {
+        "descripcion": "Sustrato 50 L",
+        "cantidad": 25,
+        "precio_unitario": 7.8,
+        "importe": 175.5
+      },
+      {
+        "descripcion": "Libro de prevención de riesgos",
+        "cantidad": 5,
+        "precio_unitario": 18.0,
+        "importe": 90.0
+      }
+    ],
+    "desglose_iva": [
+      {
+        "tipo": 4,
+        "base": 90.0,
+        "cuota": 3.6
+      },
+      {
+        "tipo": 10,
+        "base": 175.5,
+        "cuota": 17.55
+      },
+      {
+        "tipo": 21,
+        "base": 1167.8,
+        "cuota": 245.24
+      }
+    ],
+    "base_imponible": 1433.3,
+    "cuota_iva": 266.39,
+    "total": 1699.69,
+    "descuadrada": false
+  },
+  "dificil_11_es.pdf": {
+    "proveedor_nombre": "Distribuciones Vallfosca, S.A.",
+    "proveedor_nif": "A08261752",
+    "numero_factura": "VF-26-00932",
+    "fecha_emision": "2026-06-30",
+    "fecha_vencimiento": "2026-08-29",
+    "lineas": [
+      {
+        "descripcion": "Tornillo métrico M4x20 (caja)",
+        "cantidad": 8,
+        "precio_unitario": 3.82,
+        "importe": 30.56
+      },
+      {
+        "descripcion": "Tornillo métrico M4x30 (caja)",
+        "cantidad": 9,
+        "precio_unitario": 4.24,
+        "importe": 38.16
+      },
+      {
+        "descripcion": "Tornillo métrico M4x40 (caja)",
+        "cantidad": 10,
+        "precio_unitario": 4.65,
+        "importe": 46.5
+      },
+      {
+        "descripcion": "Tornillo métrico M4x50 (caja)",
+        "cantidad": 2,
+        "precio_unitario": 5.06,
+        "importe": 10.12
+      },
+      {
+        "descripcion": "Tornillo métrico M4x60 (caja)",
+        "cantidad": 3,
+        "precio_unitario": 5.47,
+        "importe": 16.41
+      },
+      {
+        "descripcion": "Tornillo métrico M4x80 (caja)",
+        "cantidad": 5,
+        "precio_unitario": 6.3,
+        "importe": 31.5
+      },
+      {
+        "descripcion": "Tornillo métrico M5x20 (caja)",
+        "cantidad": 9,
+        "precio_unitario": 4.03,
+        "importe": 36.27
+      },
+      {
+        "descripcion": "Tornillo métrico M5x30 (caja)",
+        "cantidad": 10,
+        "precio_unitario": 4.55,
+        "importe": 45.5
+      },
+      {
+        "descripcion": "Tornillo métrico M5x40 (caja)",
+        "cantidad": 2,
+        "precio_unitario": 5.06,
+        "importe": 10.12
+      },
+      {
+        "descripcion": "Tornillo métrico M5x50 (caja)",
+        "cantidad": 3,
+        "precio_unitario": 5.58,
+        "importe": 16.74
+      },
+      {
+        "descripcion": "Tornillo métrico M5x60 (caja)",
+        "cantidad": 4,
+        "precio_unitario": 6.09,
+        "importe": 24.36
+      },
+      {
+        "descripcion": "Tornillo métrico M5x80 (caja)",
+        "cantidad": 6,
+        "precio_unitario": 7.12,
+        "importe": 42.72
+      },
+      {
+        "descripcion": "Tornillo métrico M6x20 (caja)",
+        "cantidad": 10,
+        "precio_unitario": 4.24,
+        "importe": 42.4
+      },
+      {
+        "descripcion": "Tornillo métrico M6x30 (caja)",
+        "cantidad": 2,
+        "precio_unitario": 4.86,
+        "importe": 9.72
+      },
+      {
+        "descripcion": "Tornillo métrico M6x40 (caja)",
+        "cantidad": 3,
+        "precio_unitario": 5.47,
+        "importe": 16.41
+      },
+      {
+        "descripcion": "Tornillo métrico M6x50 (caja)",
+        "cantidad": 4,
+        "precio_unitario": 6.09,
+        "importe": 24.36
+      },
+      {
+        "descripcion": "Tornillo métrico M6x60 (caja)",
+        "cantidad": 5,
+        "precio_unitario": 6.71,
+        "importe": 33.55
+      },
+      {
+        "descripcion": "Tornillo métrico M6x80 (caja)",
+        "cantidad": 7,
+        "precio_unitario": 7.95,
+        "importe": 55.65
+      },
+      {
+        "descripcion": "Tornillo métrico M8x20 (caja)",
+        "cantidad": 3,
+        "precio_unitario": 4.65,
+        "importe": 13.95
+      },
+      {
+        "descripcion": "Tornillo métrico M8x30 (caja)",
+        "cantidad": 4,
+        "precio_unitario": 5.47,
+        "importe": 21.88
+      },
+      {
+        "descripcion": "Tornillo métrico M8x40 (caja)",
+        "cantidad": 5,
+        "precio_unitario": 6.3,
+        "importe": 31.5
+      },
+      {
+        "descripcion": "Tornillo métrico M8x50 (caja)",
+        "cantidad": 6,
+        "precio_unitario": 7.12,
+        "importe": 42.72
+      },
+      {
+        "descripcion": "Tornillo métrico M8x60 (caja)",
+        "cantidad": 7,
+        "precio_unitario": 7.95,
+        "importe": 55.65
+      },
+      {
+        "descripcion": "Tornillo métrico M8x80 (caja)",
+        "cantidad": 9,
+        "precio_unitario": 9.6,
+        "importe": 86.4
+      },
+      {
+        "descripcion": "Tornillo métrico M10x20 (caja)",
+        "cantidad": 5,
+        "precio_unitario": 5.06,
+        "importe": 25.3
+      },
+      {
+        "descripcion": "Tornillo métrico M10x30 (caja)",
+        "cantidad": 6,
+        "precio_unitario": 6.09,
+        "importe": 36.54
+      },
+      {
+        "descripcion": "Tornillo métrico M10x40 (caja)",
+        "cantidad": 7,
+        "precio_unitario": 7.12,
+        "importe": 49.84
+      },
+      {
+        "descripcion": "Tornillo métrico M10x50 (caja)",
+        "cantidad": 8,
+        "precio_unitario": 8.15,
+        "importe": 65.2
+      },
+      {
+        "descripcion": "Tornillo métrico M10x60 (caja)",
+        "cantidad": 9,
+        "precio_unitario": 9.19,
+        "importe": 82.71
+      },
+      {
+        "descripcion": "Tornillo métrico M10x80 (caja)",
+        "cantidad": 2,
+        "precio_unitario": 11.25,
+        "importe": 22.5
+      },
+      {
+        "descripcion": "Tornillo métrico M12x20 (caja)",
+        "cantidad": 7,
+        "precio_unitario": 5.47,
+        "importe": 38.29
+      },
+      {
+        "descripcion": "Tornillo métrico M12x30 (caja)",
+        "cantidad": 8,
+        "precio_unitario": 6.71,
+        "importe": 53.68
+      },
+      {
+        "descripcion": "Tornillo métrico M12x40 (caja)",
+        "cantidad": 9,
+        "precio_unitario": 7.95,
+        "importe": 71.55
+      },
+      {
+        "descripcion": "Tornillo métrico M12x50 (caja)",
+        "cantidad": 10,
+        "precio_unitario": 9.19,
+        "importe": 91.9
+      },
+      {
+        "descripcion": "Tornillo métrico M12x60 (caja)",
+        "cantidad": 2,
+        "precio_unitario": 10.42,
+        "importe": 20.84
+      },
+      {
+        "descripcion": "Tornillo métrico M12x80 (caja)",
+        "cantidad": 4,
+        "precio_unitario": 12.9,
+        "importe": 51.6
+      }
+    ],
+    "desglose_iva": [
+      {
+        "tipo": 21,
+        "base": 1393.1,
+        "cuota": 292.55
+      }
+    ],
+    "base_imponible": 1393.1,
+    "cuota_iva": 292.55,
+    "total": 1685.65,
+    "descuadrada": false
+  },
+  "dificil_12_es.pdf": {
+    "proveedor_nombre": "Suministros Peñalba, S.L.",
+    "proveedor_nif": "B50318260",
+    "numero_factura": "F-2026-204",
+    "fecha_emision": "2026-05-14",
+    "fecha_vencimiento": "2026-06-13",
+    "lineas": [
+      {
+        "descripcion": "Cable eléctrico 3x2,5 (rollo)",
+        "cantidad": 18,
+        "precio_unitario": 46.2,
+        "importe": 831.6
+      },
+      {
+        "descripcion": "Regleta 6 tomas",
+        "cantidad": 30,
+        "precio_unitario": 13.75,
+        "importe": 412.5
+      }
+    ],
+    "desglose_iva": [
+      {
+        "tipo": 21,
+        "base": 1244.1,
+        "cuota": 261.26
+      }
+    ],
+    "base_imponible": 1244.1,
+    "cuota_iva": 261.26,
+    "total": 1595.36,
+    "descuadrada": true
+  }
+}

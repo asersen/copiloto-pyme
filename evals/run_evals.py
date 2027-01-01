@@ -1,10 +1,12 @@
 """Mide la calidad del sistema y falla si alguna métrica baja de su umbral.
 
-python -m evals.run_evals                 # todo (unas 100 llamadas al LLM)
+python -m evals.run_evals                 # todo (unas 120 llamadas al LLM)
 python -m evals.run_evals --solo sql rag  # solo algunas partes
-python -m evals.run_evals --modelo gemini-3.5-flash-lite claude-haiku-5-5  # compara modelos
 python -m evals.run_evals --recuperacion  # solo la búsqueda en documentos, sin LLM
 python -m evals.run_evals --comprobar     # revisa los propios casos, sin LLM
+
+Para comparar modelos:
+python -m evals.run_evals --solo dificiles --modelo gemini-3.5-flash-lite gemini-3.8-flash
 """
 
 import argparse
@@ -20,8 +22,17 @@ from pathlib import Path
 import pdfplumber
 import yaml
 
-from app.config import DIR_DOCUMENTOS, DIR_FACTURAS
-from app.llm import Modelo, Uso, buscar_modelo, calcular_coste, medir, modelo_actual, usar_modelo
+from app.config import DIR_DIFICILES, DIR_DOCUMENTOS, DIR_FACTURAS
+from app.llm import (
+    ErrorLLM,
+    Modelo,
+    Uso,
+    buscar_modelo,
+    calcular_coste,
+    medir,
+    modelo_actual,
+    usar_modelo,
+)
 from app.tools import invoice_tool, rag_tool, sql_tool
 from evals.metricas import campos_correctos, contiene_datos, mismas_filas
 
@@ -33,6 +44,9 @@ NOMBRES = {
     "sql_seguridad": "SQL: peticiones maliciosas rechazadas",
     "facturas_campos": "Facturas: campos correctos",
     "facturas_completas": "Facturas: 100% correctas",
+    "dificiles_campos": "Facturas difíciles: campos correctos",
+    "dificiles_completas": "Facturas difíciles: 100% correctas",
+    "dificiles_seguras": "Facturas difíciles: correctas o marcadas para revisar",
     "rag_recuperacion": "RAG: página correcta entre los 5 fragmentos (Hit@5)",
     "rag_respuesta": "RAG: cita y dato correctos",
     "rag_sin_respuesta": "RAG: reconoce que no lo encuentra",
@@ -61,14 +75,19 @@ def cargar(nombre: str) -> dict:
 
 
 def en_paralelo(funcion: Callable, casos: list, total: Uso) -> list[tuple]:
-    """Ejecuta los casos en varios hilos. Un caso que da error cuenta como fallo, no se oculta."""
+    """Ejecuta los casos en varios hilos. Un caso que da error cuenta como fallo, no se oculta.
 
+    La excepción son los problemas con el proveedor, como quedarse sin cuota: no dicen nada de
+    la calidad del modelo, así que detienen su evaluación.
+    """
     modelo = modelo_actual().id  # los hilos no heredan el modelo elegido
 
     def uno(caso):
         with usar_modelo(modelo), medir() as uso:
             try:
                 return caso, funcion(caso), None, uso
+            except ErrorLLM:
+                raise
             except Exception as e:
                 return caso, None, f"{type(e).__name__}: {e}", uso
 
@@ -102,23 +121,51 @@ def evaluar_sql(uso: Uso) -> dict[str, Metrica]:
     return {"sql_exactitud": exactitud, "sql_seguridad": seguridad}
 
 
-def evaluar_facturas(uso: Uso) -> dict[str, Metrica]:
-    config, campos, completas = cargar("invoice_cases.yaml"), Metrica(), Metrica()
-    esperado = json.loads((DIR_FACTURAS / "expected.json").read_text(encoding="utf-8"))
-    archivos = sorted(p.name for p in DIR_FACTURAS.glob(config["archivos"]))
-    for archivo, r, error in en_paralelo(invoice_tool.extraer_factura_guardada, archivos, uso):
+def leer_facturas(carpeta: Path, uso: Uso) -> list[tuple]:
+    """(archivo, respuesta correcta, resultado, acierto de cada campo, error) por factura."""
+    nombres_campos = cargar("invoice_cases.yaml")["campos"]
+    esperado = json.loads((carpeta / "expected.json").read_text(encoding="utf-8"))
+    salida = []
+    for archivo, r, error in en_paralelo(
+        lambda a: invoice_tool.extraer_factura_guardada(a, carpeta), sorted(esperado), uso
+    ):
+        aciertos = dict.fromkeys(nombres_campos, False)
         if r and r.factura:
             obtenido = r.factura.model_dump(mode="json")
-            detalle = campos_correctos(esperado[archivo], obtenido, config["campos"])
-        else:
-            obtenido, detalle = {}, dict.fromkeys(config["campos"], False)
-        for campo, ok in detalle.items():
-            valores = f"esperado {esperado[archivo][campo]}, obtenido {obtenido.get(campo)}"
+            aciertos = campos_correctos(esperado[archivo], obtenido, nombres_campos)
+        salida.append((archivo, esperado[archivo], r, aciertos, error))
+    return salida
+
+
+def medir_facturas(facturas: list[tuple]) -> tuple[Metrica, Metrica]:
+    campos, completas = Metrica(), Metrica()
+    for archivo, correcto, r, aciertos, error in facturas:
+        obtenido = r.factura.model_dump(mode="json") if r and r.factura else {}
+        for campo, ok in aciertos.items():
+            valores = f"esperado {correcto[campo]}, obtenido {obtenido.get(campo)}"
             campos.anotar(ok, f"{archivo}, {campo}: {valores}")
-        mal = ", ".join(c for c, ok in detalle.items() if not ok)
+        mal = ", ".join(c for c, ok in aciertos.items() if not ok)
         aviso = f" (estado {r.estado!r})" if r else ""
         completas.anotar(not mal, f"{archivo}{aviso} -> {error or mal}")
+    return campos, completas
+
+
+def evaluar_facturas(uso: Uso) -> dict[str, Metrica]:
+    campos, completas = medir_facturas(leer_facturas(DIR_FACTURAS, uso))
     return {"facturas_campos": campos, "facturas_completas": completas}
+
+
+def evaluar_dificiles(uso: Uso) -> dict[str, Metrica]:
+    """Otros idiomas y formatos. Aquí importa sobre todo que ningún error pase sin avisar."""
+    facturas = leer_facturas(DIR_DIFICILES, uso)
+    campos, completas = medir_facturas(facturas)
+    seguras = Metrica()
+    for archivo, correcto, r, aciertos, error in facturas:
+        bien = all(aciertos.values()) and not correcto.get("descuadrada")
+        seguras.anotar(bool(r) and (bien or r.estado == "revisar"), f"{archivo} -> {error or 'ok'}")
+    return {
+        "dificiles_campos": campos, "dificiles_completas": completas, "dificiles_seguras": seguras,
+    }  # fmt: skip
 
 
 def evaluar_rag(uso: Uso) -> dict[str, Metrica]:
@@ -157,7 +204,12 @@ def evaluar_recuperacion() -> Metrica:
     return metrica
 
 
-EVALUACIONES = {"sql": evaluar_sql, "facturas": evaluar_facturas, "rag": evaluar_rag}
+EVALUACIONES = {
+    "sql": evaluar_sql,
+    "facturas": evaluar_facturas,
+    "dificiles": evaluar_dificiles,
+    "rag": evaluar_rag,
+}
 
 
 def comprobar_casos() -> list[str]:
@@ -177,25 +229,50 @@ def comprobar_casos() -> list[str]:
     for caso in cargar("rag_cases.yaml")["casos"]:
         if not contiene_datos(paginas.get((caso["documento"], caso["pagina"]), ""), caso["datos"]):
             errores.append(f"El dato no está en la página indicada: {caso['pregunta']}")
-    esperado = json.loads((DIR_FACTURAS / "expected.json").read_text(encoding="utf-8"))
-    if set(esperado) != {p.name for p in DIR_FACTURAS.glob("*.pdf")}:
-        errores.append("expected.json no coincide con los PDF de facturas")
+    for carpeta in (DIR_FACTURAS, DIR_DIFICILES):
+        esperado = json.loads((carpeta / "expected.json").read_text(encoding="utf-8"))
+        if set(esperado) != {p.name for p in carpeta.glob("*.pdf")}:
+            errores.append(f"expected.json no coincide con los PDF de {carpeta.name}")
     return errores
 
 
-def informe(metricas: dict[str, Metrica], umbrales: dict, uso: Uso, modelo: Modelo) -> str:
+def _celda(m: Metrica) -> str:
+    return f"{m.porcentaje:.0f}% ({m.aciertos}/{m.total})"
+
+
+def comparativa(resultados: list[tuple[Modelo, dict[str, Metrica], Uso]]) -> str:
+    """Una columna por modelo."""
+    filas = [
+        ["Métrica", *(m.nombre for m, _, _ in resultados)],
+        ["---"] * (len(resultados) + 1),
+        *(
+            [NOMBRES[clave], *(_celda(metricas[clave]) for _, metricas, _ in resultados)]
+            for clave in resultados[0][1]
+        ),
+        ["Llamadas", *(str(u.llamadas) for _, _, u in resultados)],
+        ["Tokens", *(str(u.entrada + u.salida) for _, _, u in resultados)],
+        ["Coste", *(_coste(m, u) for m, _, u in resultados)],
+    ]
+    return "### Comparativa\n\n" + "\n".join(f"| {' | '.join(f)} |" for f in filas)
+
+
+def _coste(modelo: Modelo, uso: Uso) -> str:
     coste = calcular_coste(uso.entrada, uso.salida, modelo)
+    return f"{coste:.4f} $" if coste else "gratis"
+
+
+def informe(metricas: dict[str, Metrica], umbrales: dict, uso: Uso, modelo: Modelo) -> str:
     lineas = [f"### {modelo.nombre}", "", "| Métrica | Resultado | Umbral | |", "|---|---|---|---|"]
     for clave, m in metricas.items():
-        icono = "✅" if m.porcentaje >= umbrales[clave] else "❌"
-        lineas.append(
-            f"| {NOMBRES[clave]} | {m.porcentaje:.0f}% ({m.aciertos}/{m.total}) "
-            f"| ≥ {umbrales[clave]}% | {icono} |"
-        )
+        umbral, icono = "—", ""  # métrica solo informativa
+        if clave in umbrales:
+            umbral = f"≥ {umbrales[clave]}%"
+            icono = "✅" if m.porcentaje >= umbrales[clave] else "❌"
+        lineas.append(f"| {NOMBRES[clave]} | {_celda(m)} | {umbral} | {icono} |")
     lineas += [
         "",
         f"{uso.llamadas} llamadas · {uso.entrada + uso.salida:,} tokens · ".replace(",", ".")
-        + (f"{coste:.4f} $" if coste else "gratis"),
+        + _coste(modelo, uso),
     ]
     fallos = [f"- **{NOMBRES[c]}**: {f}" for c, m in metricas.items() for f in m.fallos]
     if fallos:
@@ -222,15 +299,23 @@ def main() -> None:
         sys.exit(m.porcentaje < cargar("umbrales.yaml")["rag_recuperacion"])
 
     modelos = [buscar_modelo(m) for m in args.modelo]  # si falta una clave, falla ya
-    umbrales, informes, aprobado = cargar("umbrales.yaml"), [], True
+    umbrales, resultados, informes, aprobado = cargar("umbrales.yaml"), [], [], True
     for modelo in modelos:
         uso, metricas = Uso(), {}
-        with usar_modelo(modelo.id):
-            for parte in args.solo:
-                print(f"{modelo.nombre}: evaluando {parte}...", flush=True)
-                metricas |= EVALUACIONES[parte](uso)
+        try:
+            with usar_modelo(modelo.id):
+                for parte in args.solo:
+                    print(f"{modelo.nombre}: evaluando {parte}...", flush=True)
+                    metricas |= EVALUACIONES[parte](uso)
+        except ErrorLLM as e:
+            informes.append(f"### {modelo.nombre}\n\nNo se ha podido terminar: {e}")
+            aprobado = False
+            continue
+        resultados.append((modelo, metricas, uso))
         informes.append(informe(metricas, umbrales, uso, modelo))
-        aprobado &= all(m.porcentaje >= umbrales[c] for c, m in metricas.items())
+        aprobado &= all(m.porcentaje >= umbrales.get(c, 0) for c, m in metricas.items())
+    if len(resultados) > 1:
+        informes.insert(0, comparativa(resultados))
 
     texto = "\n\n".join(informes)
     print(f"\n{texto}")

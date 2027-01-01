@@ -1,6 +1,6 @@
-# Las respuestas correctas están en data/invoices/expected.json, que se genera a la vez
-# que los PDF. Aquí solo se dice qué facturas y qué campos se evalúan.
-archivos: "factura_*.pdf"
+# Las respuestas correctas están en data/invoices/expected.json y en
+# data/invoices_dificiles/expected.json, que se generan a la vez que los PDF.
+# Aquí solo se dice qué campos se evalúan.
 campos:
   - proveedor_nombre
   - proveedor_nif

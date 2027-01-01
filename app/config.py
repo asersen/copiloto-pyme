@@ -9,6 +9,7 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 
 RAIZ = Path(__file__).resolve().parent.parent
 DIR_FACTURAS = RAIZ / "data" / "invoices"
+DIR_DIFICILES = RAIZ / "data" / "invoices_dificiles"
 DIR_DOCUMENTOS = RAIZ / "data" / "docs"
 
 

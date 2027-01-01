@@ -157,7 +157,7 @@ def _cliente(id_: str) -> BaseChatModel:
     if modelo.proveedor == "anthropic":
         from langchain_anthropic import ChatAnthropic
 
-        return ChatAnthropic(max_tokens=8000, **comunes)
+        return ChatAnthropic(max_tokens=16000, **comunes)
 
     from langchain_openai import ChatOpenAI
 
